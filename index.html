@@ -2329,9 +2329,10 @@
      * ========================================================================= */
     async function loadExternalData() {
       try {
-        const [kanjiRes, vocabRes] = await Promise.allSettled([
+        const [kanjiRes, vocabRes, grammarRes] = await Promise.allSettled([
           fetch('./data/kanji.json'),
           fetch('./data/vocab.json'),
+          fetch('./data/grammar.json'),
         ]);
 
         if (kanjiRes.status === 'fulfilled' && kanjiRes.value.ok) {
@@ -2347,6 +2348,14 @@
           const existingIds = new Set(VOCAB_ITEMS.map((x) => x.id));
           extraVocab.forEach((item) => {
             if (!existingIds.has(item.id)) VOCAB_ITEMS.push(item);
+          });
+        }
+
+        if (grammarRes.status === 'fulfilled' && grammarRes.value.ok) {
+          const extraGrammar = await grammarRes.value.json();
+          const existingGIds = new Set(GRAMMAR_ITEMS.map((x) => x.id));
+          extraGrammar.forEach((item) => {
+            if (!existingGIds.has(item.id)) GRAMMAR_ITEMS.push(item);
           });
         }
 
