@@ -110,12 +110,29 @@
 
         <button onclick="toggleTheme()" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Toggle Dark Mode" title="Toggle Dark Mode">
           <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
           <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
         </button>
+
+        <!-- Account / Cloud Sync Button -->
+        <div class="flex items-center gap-1.5 pl-1 border-l border-slate-200 dark:border-slate-800">
+          <button id="btn-google-signin" onclick="signInWithGoogle()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition flex items-center gap-1.5" title="Sign in with Google to sync progress across devices">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/>
+            </svg>
+            <span class="hidden sm:inline">Sign In</span>
+          </button>
+          <div id="user-profile-pill" class="hidden items-center gap-2">
+            <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-500" title="Synced"></span>
+            <span id="user-display-name" class="text-xs font-semibold text-slate-700 dark:text-slate-200 max-w-[90px] truncate"></span>
+            <button onclick="signOutUser()" class="px-2 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 border border-slate-200 dark:border-slate-700 transition">
+              Sign out
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1336,6 +1353,177 @@
     updateAllUI();
     navigateTab('dashboard');
     loadExternalData();
+  </script>
+
+  <!-- Firebase Auth & Firestore Cloud Sync Module -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithCustomToken,
+      signInAnonymously,
+      signOut,
+      onAuthStateChanged,
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Replace this with your own Firebase Web App config when deploying on GitHub Pages
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'bjt-trainer-app';
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : null;
+
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let syncTimer = null;
+
+    function setSyncStatus(state, label) {
+      const dot = document.getElementById('sync-status-dot');
+      if (!dot) return;
+      dot.className = 'w-2 h-2 rounded-full ' + (
+        state === 'synced' ? 'bg-emerald-500' :
+        state === 'saving' ? 'bg-amber-400 animate-pulse' :
+        'bg-rose-500'
+      );
+      dot.title = label;
+    }
+
+    function updateAuthUI(user) {
+      const signInBtn = document.getElementById('btn-google-signin');
+      const profilePill = document.getElementById('user-profile-pill');
+      const nameEl = document.getElementById('user-display-name');
+      if (!signInBtn || !profilePill) return;
+
+      if (user && !user.isAnonymous) {
+        signInBtn.classList.add('hidden');
+        profilePill.classList.remove('hidden');
+        profilePill.classList.add('flex');
+        nameEl.textContent = user.displayName || user.email || 'Account';
+      } else {
+        signInBtn.classList.remove('hidden');
+        profilePill.classList.add('hidden');
+        profilePill.classList.remove('flex');
+      }
+    }
+
+    async function loadCloudProgress(user) {
+      if (!db || !user) return;
+      try {
+        setSyncStatus('saving', 'Loading progress...');
+        const ref = doc(db, 'artifacts', appId, 'users', user.uid, 'progress', 'main');
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const data = snap.data();
+          stats = {
+            answered: data.answered || 0,
+            correct: data.correct || 0,
+            streak: data.streak || 0,
+            bookmarks: Array.isArray(data.bookmarks) ? data.bookmarks : [],
+            masteredGrammar: Array.isArray(data.masteredGrammar) ? data.masteredGrammar : [],
+            itemStatus: data.itemStatus || {},
+            excludedItems: Array.isArray(data.excludedItems) ? data.excludedItems : [],
+          };
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch (e) {}
+          updateAllUI();
+          if (!document.getElementById('view-grammar').classList.contains('hidden')) renderGrammarView();
+          if (!document.getElementById('view-kanji').classList.contains('hidden')) renderKanjiView();
+          if (!document.getElementById('view-progression').classList.contains('hidden')) renderProgressionView();
+        } else {
+          // First time signing in: upload current local progress to the user's cloud profile
+          await pushCloudProgress(user);
+        }
+        setSyncStatus('synced', 'Synced to cloud');
+      } catch (err) {
+        console.error('Cloud load failed:', err);
+        setSyncStatus('error', 'Sync error');
+      }
+    }
+
+    async function pushCloudProgress(user) {
+      if (!db || !user) return;
+      try {
+        setSyncStatus('saving', 'Saving...');
+        const ref = doc(db, 'artifacts', appId, 'users', user.uid, 'progress', 'main');
+        await setDoc(ref, {
+          ...stats,
+          updatedAt: new Date().toISOString(),
+        });
+        setSyncStatus('synced', 'Synced to cloud');
+      } catch (err) {
+        console.error('Cloud save failed:', err);
+        setSyncStatus('error', 'Sync error');
+      }
+    }
+
+    // Wrap saveStats() so every change auto-syncs to the signed-in user's account
+    const originalSaveStats = window.saveStats;
+    window.saveStats = function () {
+      if (typeof originalSaveStats === 'function') originalSaveStats();
+      if (!db || !currentUser) return;
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => pushCloudProgress(currentUser), 600);
+    };
+
+    window.signInWithGoogle = async function () {
+      if (!auth) {
+        const msg = document.getElementById('ob-setup-error');
+        if (msg) {
+          msg.textContent = 'To enable Google Sign-In on GitHub Pages, paste your Firebase config into index.html.';
+          msg.classList.remove('hidden');
+        }
+        return;
+      }
+      try {
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        console.error('Google Sign-In failed:', err);
+      }
+    };
+
+    window.signOutUser = async function () {
+      if (!auth) return;
+      try {
+        await signOut(auth);
+      } catch (err) {
+        console.error('Sign-out failed:', err);
+      }
+    };
+
+    async function initCloud() {
+      if (!firebaseConfig) return;
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+          currentUser = user;
+          updateAuthUI(user);
+          if (user) {
+            await loadCloudProgress(user);
+          }
+        });
+      } catch (err) {
+        console.error('Cloud initialization error:', err);
+      }
+    }
+
+    initCloud();
   </script>
 </body>
 </html>
