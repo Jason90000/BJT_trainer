@@ -27,7 +27,6 @@
   </script>
 
   <style>
-    /* Furigana styling */
     ruby rt {
       font-size: 0.65em;
       font-weight: 400;
@@ -36,11 +35,9 @@
     .dark ruby rt {
       color: #a5b4fc;
     }
-    /* Hide furigana globally when toggled off */
     body.hide-furigana rt {
       display: none;
     }
-    /* Smooth fade-in animation */
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -48,7 +45,6 @@
     .animate-fade-in {
       animation: fadeIn 0.25s ease-out forwards;
     }
-    /* Flashcard 3D flip effect */
     .perspective-1000 {
       perspective: 1000px;
     }
@@ -63,7 +59,6 @@
     .rotate-y-180 {
       transform: rotateY(180deg);
     }
-    /* Hide scrollbar for mobile tab nav */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -76,12 +71,9 @@
 
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- ==========================================
-       HEADER & TOP NAVIGATION TABS
-       ========================================== -->
+  <!-- HEADER & TOP NAVIGATION TABS -->
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <!-- Brand / Home Link -->
       <button onclick="navigateTab('dashboard')" class="flex items-center gap-2.5 text-left group focus:outline-none shrink-0">
         <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm group-hover:bg-indigo-700 transition">
           BJT
@@ -96,9 +88,7 @@
         </div>
       </button>
 
-      <!-- Right Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Timer Pill (Mock Mode only) -->
         <div id="header-timer" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs font-semibold tabular-nums">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
@@ -106,12 +96,10 @@
           <span id="timer-display">30:00</span>
         </div>
 
-        <!-- Global Furigana Toggle -->
         <button onclick="toggleFurigana()" id="btn-global-furigana" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition" title="Toggle Furigana across the app">
           <span class="hidden sm:inline">Furigana: </span><span id="furigana-status">ON</span>
         </button>
 
-        <!-- Bookmarks Shortcut -->
         <button onclick="startBookmarkSession()" id="btn-bookmarks" class="relative px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1" title="Review Bookmarked Questions">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
@@ -120,7 +108,6 @@
           <span id="bookmark-count-badge" class="hidden ml-0.5 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300">0</span>
         </button>
 
-        <!-- Light / Dark Mode Toggle -->
         <button onclick="toggleTheme()" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Toggle Dark Mode" title="Toggle Dark Mode">
           <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -132,7 +119,6 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs Bar -->
     <nav class="border-t border-slate-100 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/60">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar">
         <button data-tab="dashboard" onclick="navigateTab('dashboard')" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 transition">
@@ -155,14 +141,10 @@
     </nav>
   </header>
 
-  <!-- ==========================================
-       MAIN CONTENT CONTAINER
-       ========================================== -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7">
 
-    <!-- 1. DASHBOARD / OVERVIEW VIEW -->
+    <!-- 1. DASHBOARD -->
     <section id="view-dashboard" class="space-y-8 animate-fade-in">
-      <!-- Intro Banner -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900 mb-2">
@@ -180,7 +162,6 @@
         </button>
       </div>
 
-      <!-- Progress Stats Bar (4 Cards) -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-3.5">
           <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
@@ -231,7 +212,6 @@
         </div>
       </div>
 
-      <!-- 3 Official Subsections Grid -->
       <div>
         <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
           Practice by BJT Subsection
@@ -290,7 +270,6 @@
         </div>
       </div>
 
-      <!-- Full Mock Mode Card -->
       <div class="bg-gradient-to-br from-indigo-600 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div class="space-y-2 max-w-xl">
           <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-semibold">
@@ -313,13 +292,12 @@
         </div>
       </div>
 
-      <!-- Quick Links to Grammar & Kanji Trainers -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <button onclick="navigateTab('grammar')" class="text-left bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 transition flex items-center justify-between gap-4">
           <div>
             <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">JLPT N3 → N1</p>
             <h4 class="font-bold text-slate-900 dark:text-white mt-0.5">Grammar Trainer (文法)</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">12 core business patterns + quiz</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Business patterns + Verb &amp; Keigo Cheat Sheet</p>
           </div>
           <span class="text-slate-400 text-lg">→</span>
         </button>
@@ -328,7 +306,7 @@
           <div>
             <p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">JLPT N4 → N1 • Obenkyo Style</p>
             <h4 class="font-bold text-slate-900 dark:text-white mt-0.5">JLPT Vocab &amp; Kanji Library</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">36 Kanji, 40 Vocab, mastery dots &amp; Multi-Response tests</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Kanji, Vocab, mastery dots &amp; Multi-Response tests</p>
           </div>
           <span class="text-slate-400 text-lg">→</span>
         </button>
@@ -336,13 +314,141 @@
     </section>
 
     <!-- 2. GRAMMAR TRAINER VIEW -->
-    <!-- 3. JLPT VOCAB & KANJI LIBRARY (OBENKYO-STYLE BROWSER) -->
+    <section id="view-grammar" class="hidden space-y-6 animate-fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Grammar Trainer (文法)</h2>
+          <p id="grammar-subtitle" class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            12 core business grammar patterns mapped from JLPT N3 to N1.
+          </p>
+        </div>
+        <div class="inline-flex rounded-xl bg-slate-200/70 dark:bg-slate-800 p-1 self-start sm:self-auto">
+          <button onclick="setGrammarSubView('patterns')" id="gview-patterns" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">Grammar Patterns</button>
+          <button onclick="setGrammarSubView('cheatsheet')" id="gview-cheatsheet" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">Verb Cheat Sheet</button>
+        </div>
+      </div>
+
+      <!-- Grammar Patterns List -->
+      <div id="grammar-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Verb Conjugation & Keigo Cheat Sheet -->
+      <div id="grammar-cheatsheet" class="hidden space-y-6">
+        <!-- 1. Verb Groups & Core Conjugation Table -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">1. The 3 Verb Groups &amp; Core Forms</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Godan (五段 / u-verbs), Ichidan (一段 / ru-verbs), and Irregular (不規則)</p>
+          </div>
+          <div class="px-5 py-3 bg-amber-50/70 dark:bg-amber-950/30 border-b border-amber-100 dark:border-amber-900/50 text-xs text-amber-900 dark:text-amber-200">
+            <strong>Trap Godan verbs</strong> (look like <code class="font-mono">-iru/-eru</code> but conjugate as Group 1):
+            <span class="font-jp">帰る (kaeru), 入る (hairu), 切る (kiru), 知る (shiru), 走る (hashiru), 要る (iru)</span>.
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-800/80 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">Form</th>
+                  <th class="px-4 py-3 font-semibold">Group 1 (書く kaku)</th>
+                  <th class="px-4 py-3 font-semibold">Group 2 (食べる taberu)</th>
+                  <th class="px-4 py-3 font-semibold">Irregular (する / 来る)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-jp">
+                <tr><td class="px-4 py-2.5 font-sans font-semibold text-slate-700 dark:text-slate-200">Dictionary</td><td class="px-4 py-2.5">書く</td><td class="px-4 py-2.5">食べる</td><td class="px-4 py-2.5">する / 来る（くる）</td></tr>
+                <tr><td class="px-4 py-2.5 font-sans font-semibold text-slate-700 dark:text-slate-200">Masu-stem (ます形)</td><td class="px-4 py-2.5">書<strong>き</strong> (-i row)</td><td class="px-4 py-2.5">食べ (drop る)</td><td class="px-4 py-2.5">し / 来（き）</td></tr>
+                <tr><td class="px-4 py-2.5 font-sans font-semibold text-slate-700 dark:text-slate-200">Polite (ます)</td><td class="px-4 py-2.5">書きます</td><td class="px-4 py-2.5">食べます</td><td class="px-4 py-2.5">します / 来ます</td></tr>
+                <tr><td class="px-4 py-2.5 font-sans font-semibold text-slate-700 dark:text-slate-200">Negative (ない)</td><td class="px-4 py-2.5">書<strong>か</strong>ない (-a row; う→わ)</td><td class="px-4 py-2.5">食べない</td><td class="px-4 py-2.5">しない / 来ない（こない）</td></tr>
+                <tr><td class="px-4 py-2.5 font-sans font-semibold text-slate-700 dark:text-slate-200">Te-form (て形)</td><td class="px-4 py-2.5">書いて</td><td class="px-4 py-2.5">食べて</td><td class="px-4 py-2.5">して / 来て（きて）</td></tr>
+                <tr><td class="px-4 py-2.5 font-sans font-semibold text-slate-700 dark:text-slate-200">Past (た形)</td><td class="px-4 py-2.5">書いた</td><td class="px-4 py-2.5">食べた</td><td class="px-4 py-2.5">した / 来た（きた）</td></tr>
+                <tr><td class="px-4 py-2.5 font-sans font-semibold text-slate-700 dark:text-slate-200">Potential (can do)</td><td class="px-4 py-2.5">書<strong>け</strong>る (-e row + る)</td><td class="px-4 py-2.5">食べられる</td><td class="px-4 py-2.5">できる / 来られる（こられる）</td></tr>
+                <tr><td class="px-4 py-2.5 font-sans font-semibold text-slate-700 dark:text-slate-200">Volitional (let's)</td><td class="px-4 py-2.5">書<strong>こ</strong>う (-o row + う)</td><td class="px-4 py-2.5">食べよう</td><td class="px-4 py-2.5">しよう / 来よう（こよう）</td></tr>
+                <tr><td class="px-4 py-2.5 font-sans font-semibold text-slate-700 dark:text-slate-200">Conditional (ば)</td><td class="px-4 py-2.5">書<strong>け</strong>ば (-e row + ば)</td><td class="px-4 py-2.5">食べれば</td><td class="px-4 py-2.5">すれば / 来れば（くれば）</td></tr>
+                <tr><td class="px-4 py-2.5 font-sans font-semibold text-slate-700 dark:text-slate-200">Passive (受身)</td><td class="px-4 py-2.5">書<strong>か</strong>れる (-a row + れる)</td><td class="px-4 py-2.5">食べられる</td><td class="px-4 py-2.5">される / 来られる（こられる）</td></tr>
+                <tr><td class="px-4 py-2.5 font-sans font-semibold text-slate-700 dark:text-slate-200">Causative (使役)</td><td class="px-4 py-2.5">書<strong>か</strong>せる (-a row + せる)</td><td class="px-4 py-2.5">食べさせる</td><td class="px-4 py-2.5">させる / 来させる（こさせる）</td></tr>
+                <tr><td class="px-4 py-2.5 font-sans font-semibold text-slate-700 dark:text-slate-200">Causative-Passive</td><td class="px-4 py-2.5">書<strong>か</strong>される / 書かせられる</td><td class="px-4 py-2.5">食べさせられる</td><td class="px-4 py-2.5">させられる / 来させられる</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Te-form Quick Rules -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">2. Te-form (て形) Quick Rules (Group 1)</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs sm:text-sm font-jp">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <p class="font-bold text-indigo-600 dark:text-indigo-400">う、つ、る → って</p>
+              <p class="text-slate-600 dark:text-slate-300 mt-1">待つ → 待って<br/>送る → 送って</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <p class="font-bold text-indigo-600 dark:text-indigo-400">む、ぶ、ぬ → んで</p>
+              <p class="text-slate-600 dark:text-slate-300 mt-1">読む → 読んで<br/>選ぶ → 選んで</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <p class="font-bold text-indigo-600 dark:text-indigo-400">く → いて</p>
+              <p class="text-slate-600 dark:text-slate-300 mt-1">書く → 書いて<br/><span class="text-[11px] text-amber-600 dark:text-amber-400">例外: 行く → 行って</span></p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <p class="font-bold text-indigo-600 dark:text-indigo-400">ぐ → いで</p>
+              <p class="text-slate-600 dark:text-slate-300 mt-1">急ぐ → 急いで</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <p class="font-bold text-indigo-600 dark:text-indigo-400">す → して</p>
+              <p class="text-slate-600 dark:text-slate-300 mt-1">話す → 話して</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Business Keigo Transformations -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">3. Essential Business / Keigo Verb Transformations</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Honorific (尊敬語 — Client/Boss) • Humble (謙譲語 — Self/My Company)</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-800/80 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">Plain Verb</th>
+                  <th class="px-4 py-3 font-semibold">Honorific (尊敬語)</th>
+                  <th class="px-4 py-3 font-semibold">Humble (謙譲語)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-jp">
+                <tr><td class="px-4 py-2.5 font-semibold">する (do)</td><td class="px-4 py-2.5">なさる</td><td class="px-4 py-2.5">いたす</td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">行く / 来る (go/come)</td><td class="px-4 py-2.5">いらっしゃる / お越しになる</td><td class="px-4 py-2.5">伺う（うかがう） / 参る（まいる）</td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">いる (be)</td><td class="px-4 py-2.5">いらっしゃる</td><td class="px-4 py-2.5">おる</td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">見る (look/read)</td><td class="px-4 py-2.5">ご覧になる</td><td class="px-4 py-2.5">拝見する（はいけんする）</td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">言う (say)</td><td class="px-4 py-2.5">おっしゃる</td><td class="px-4 py-2.5">申す（もうす） / 申し上げる</td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">聞く (ask/hear)</td><td class="px-4 py-2.5">お聞きになる</td><td class="px-4 py-2.5">伺う（うかがう） / 拝聴する</td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">食べる / 飲む</td><td class="px-4 py-2.5">召し上がる</td><td class="px-4 py-2.5">いただく</td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">知る (know)</td><td class="px-4 py-2.5">ご存知である</td><td class="px-4 py-2.5">存じる（ぞんじる）</td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">もらう (receive)</td><td class="px-4 py-2.5">—</td><td class="px-4 py-2.5">いただく / 頂戴する</td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">くれる (give to me)</td><td class="px-4 py-2.5">くださる</td><td class="px-4 py-2.5">—</td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">あげる (give)</td><td class="px-4 py-2.5">—</td><td class="px-4 py-2.5">差し上げる</td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">会う (meet)</td><td class="px-4 py-2.5">お会いになる</td><td class="px-4 py-2.5">お目にかかる</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Quick Keigo Formulas -->
+          <div class="p-5 bg-indigo-50/60 dark:bg-indigo-950/30 border-t border-slate-100 dark:border-slate-800 space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">Quick Keigo Formulas</h4>
+            <ul class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 space-y-1.5 font-jp">
+              <li><strong class="font-sans">Honorific (尊敬語):</strong> <code>お + V-stem + になる</code> (e.g., お読みになる) / <code>V-passive</code> (e.g., 読まれる)</li>
+              <li><strong class="font-sans">Humble (謙譲語):</strong> <code>お + V-stem + する / いたす</code> (e.g., お送りいたします)</li>
+              <li><strong class="font-sans">Polite Request:</strong> <code>お/ご + V-stem/Noun + ください</code> (e.g., ご確認ください)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. JLPT VOCAB & KANJI LIBRARY -->
     <section id="view-kanji" class="hidden space-y-6 animate-fade-in">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h2 class="text-2xl font-bold text-slate-900 dark:text-white">JLPT Vocab &amp; Kanji Library</h2>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Browse 36 Kanji and 40 Vocabulary items (N4–N1) with Obenkyo-style mastery dots. Toggle checkboxes to include items in your custom tests.
+            Browse Kanji and Vocabulary items (N4–N1) with Obenkyo-style mastery dots. Toggle checkboxes to include items in your custom tests.
           </p>
         </div>
         <button onclick="navigateTab('obenkyo')" class="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition shrink-0">
@@ -350,7 +456,6 @@
         </button>
       </div>
 
-      <!-- Sub-tabs: Kanji vs Vocab + Legend -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="inline-flex rounded-xl bg-slate-200/70 dark:bg-slate-800 p-1">
           <button onclick="setLibraryPool('kanji')" id="lib-tab-kanji" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">Kanji (80)</button>
@@ -364,7 +469,6 @@
         </div>
       </div>
 
-      <!-- Controls Row: Level Filter + Search + View Switcher -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
         <div class="flex flex-wrap items-center gap-1.5">
           <button onclick="setKanjiLevel('ALL')" data-klevel="ALL" class="k-level-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">All</button>
@@ -388,7 +492,6 @@
         </div>
       </div>
 
-      <!-- Flashcard Deck Sub-View -->
       <div id="kanji-flashcard-view" class="hidden space-y-5">
         <div class="max-w-lg mx-auto">
           <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">
@@ -398,7 +501,6 @@
 
           <div class="perspective-1000 w-full h-72 cursor-pointer" onclick="flipFlashcard()">
             <div id="fc-inner" class="relative w-full h-full transform-style-3d">
-              <!-- Front Side -->
               <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md flex flex-col items-center justify-center p-6 text-center">
                 <div class="absolute top-4 left-4 flex items-center gap-2">
                   <span id="fc-front-level" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">N3</span>
@@ -408,7 +510,6 @@
                 <p class="text-xs text-slate-400 dark:text-slate-500 mt-5">Tap / click to reveal reading &amp; meaning</p>
               </div>
 
-              <!-- Back Side -->
               <div class="absolute inset-0 backface-hidden rotate-y-180 bg-indigo-50/70 dark:bg-slate-800 rounded-3xl border border-indigo-200 dark:border-indigo-800 shadow-md flex flex-col items-center justify-center p-6 text-center space-y-2">
                 <span id="fc-back-level" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-600 text-white">N3</span>
                 <p id="fc-back-reading" class="font-jp text-xl sm:text-2xl font-bold text-indigo-700 dark:text-indigo-300">れんらく</p>
@@ -436,15 +537,11 @@
         </div>
       </div>
 
-      <!-- Browse Grid Sub-View -->
-      <div id="kanji-grid-view" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Dynamically rendered -->
-      </div>
+      <div id="kanji-grid-view" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- 3B. OBENKYO-STYLE MULTI-RESPONSE TEST VIEW -->
     <section id="view-obenkyo" class="hidden space-y-6 animate-fade-in">
-      <!-- Setup Panel -->
       <div id="ob-setup-panel" class="space-y-6">
         <div>
           <span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900 mb-2">
@@ -458,17 +555,15 @@
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Pool -->
             <div class="space-y-2">
               <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Item Pool</label>
               <div class="grid grid-cols-3 gap-2">
-                <button type="button" onclick="setObConfig('pool','kanji')" data-obpool="kanji" class="ob-pool-btn py-2.5 px-3 rounded-xl text-xs font-semibold border transition">Kanji (80)</button>
-                <button type="button" onclick="setObConfig('pool','vocab')" data-obpool="vocab" class="ob-pool-btn py-2.5 px-3 rounded-xl text-xs font-semibold border transition">Vocab (80)</button>
-                <button type="button" onclick="setObConfig('pool','mixed')" data-obpool="mixed" class="ob-pool-btn py-2.5 px-3 rounded-xl text-xs font-semibold border transition">Mixed (160)</button>
+                <button type="button" onclick="setObConfig('pool','kanji')" data-obpool="kanji" class="ob-pool-btn py-2.5 px-3 rounded-xl text-xs font-semibold border transition">Kanji</button>
+                <button type="button" onclick="setObConfig('pool','vocab')" data-obpool="vocab" class="ob-pool-btn py-2.5 px-3 rounded-xl text-xs font-semibold border transition">Vocab</button>
+                <button type="button" onclick="setObConfig('pool','mixed')" data-obpool="mixed" class="ob-pool-btn py-2.5 px-3 rounded-xl text-xs font-semibold border transition">Mixed</button>
               </div>
             </div>
 
-            <!-- JLPT Levels Multi-select -->
             <div class="space-y-2">
               <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">JLPT Levels (Multi-Select)</label>
               <div class="flex flex-wrap gap-2">
@@ -487,7 +582,6 @@
               </div>
             </div>
 
-            <!-- Filter -->
             <div class="space-y-2">
               <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Item Filter</label>
               <select id="ob-filter-select" onchange="updateObPoolCount()" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-indigo-500">
@@ -497,7 +591,6 @@
               </select>
             </div>
 
-            <!-- Question Count -->
             <div class="space-y-2">
               <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Question Count</label>
               <select id="ob-count-select" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-indigo-500">
@@ -508,7 +601,6 @@
               </select>
             </div>
 
-            <!-- Quiz Format -->
             <div class="space-y-2 md:col-span-2">
               <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Quiz Format</label>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -527,7 +619,6 @@
               </div>
             </div>
 
-            <!-- Direction (for MC4 / MC6) -->
             <div id="ob-direction-wrap" class="space-y-2 md:col-span-2 hidden">
               <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Question Direction</label>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -540,7 +631,7 @@
           </div>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <p id="ob-pool-info" class="text-xs font-medium text-slate-500 dark:text-slate-400">Matching items available: 76</p>
+            <p id="ob-pool-info" class="text-xs font-medium text-slate-500 dark:text-slate-400">Matching items available: 160</p>
             <button onclick="startObenkyoTest()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
               Start Test
             </button>
@@ -549,7 +640,6 @@
         </div>
       </div>
 
-      <!-- Active Obenkyo Quiz Panel -->
       <div id="ob-quiz-panel" class="hidden space-y-5">
         <div class="flex items-center justify-between">
           <button onclick="exitObenkyoTest()" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
@@ -592,7 +682,6 @@
         </div>
       </div>
 
-      <!-- Obenkyo Results & Mistakes Review Pane -->
       <div id="ob-results-panel" class="hidden space-y-6 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm text-center space-y-4">
           <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Test Complete!</h2>
@@ -610,7 +699,6 @@
           <p class="text-xs text-slate-500 dark:text-slate-400">Your mastery dots in the JLPT Library have been automatically updated.</p>
         </div>
 
-        <!-- Mistakes Review Pane -->
         <div id="ob-mistakes-pane" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <h3 class="text-sm font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Review Mistakes</h3>
@@ -630,134 +718,76 @@
       </div>
     </section>
 
-    <!-- 4. JLPT <-> BJT PROGRESSION MAP VIEW -->
+    <!-- 4. JLPT <-> BJT PROGRESSION MAP -->
     <section id="view-progression" class="hidden space-y-6 animate-fade-in">
       <div>
         <h2 class="text-2xl font-bold text-slate-900 dark:text-white">JLPT ↔ BJT Progression Map</h2>
-          <!-- N4 Bar -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-sm">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded text-xs font-bold bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300">N4</span>
-                <span class="font-semibold text-slate-800 dark:text-slate-100">Elementary Base (BJT J5–J4 Bridge)</span>
-              </div>
-              <span id="prog-n4-text" class="font-semibold tabular-nums text-slate-700 dark:text-slate-200">0 / 0 (0%)</span>
-            </div>
-            <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-              <div id="prog-n4-bar" class="h-full bg-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-            </div>
-          </div>
+      </div>
 
-          <!-- N3 Bar -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-sm">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded text-xs font-bold bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">N3</span>
-                <span class="font-semibold text-slate-800 dark:text-slate-100">Foundation (BJT J4–J3 Target)</span>
-              </div>
-              <span id="prog-n3-text" class="font-semibold tabular-nums text-slate-700 dark:text-slate-200">0 / 10 (0%)</span>
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-sm">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300">N4</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-100">Elementary Base (BJT J5–J4 Bridge)</span>
             </div>
-            <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-              <div id="prog-n3-bar" class="h-full bg-sky-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-            </div>
+            <span id="prog-n4-text" class="font-semibold tabular-nums text-slate-700 dark:text-slate-200">0 / 0 (0%)</span>
           </div>
-
-          <!-- N2 Bar -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-sm">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded text-xs font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">N2</span>
-                <span class="font-semibold text-slate-800 dark:text-slate-100">Core Business (ISA 400+ Benchmark)</span>
-              </div>
-              <span id="prog-n2-text" class="font-semibold tabular-nums text-slate-700 dark:text-slate-200">0 / 10 (0%)</span>
-            </div>
-            <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-              <div id="prog-n2-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
-            </div>
+          <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="prog-n4-bar" class="h-full bg-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
           </div>
+        </div>
 
-          <!-- N1 Bar -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-sm">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded text-xs font-bold bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300">N1</span>
-                <span class="font-semibold text-slate-800 dark:text-slate-100">Advanced Business (ISA 480+ Benchmark)</span>
-              </div>
-              <span id="prog-n1-text" class="font-semibold tabular-nums text-slate-700 dark:text-slate-200">0 / 10 (0%)</span>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-sm">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">N3</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-100">Foundation (BJT J4–J3 Target)</span>
             </div>
-            <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-              <div id="prog-n1-bar" class="h-full bg-violet-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            <span id="prog-n3-text" class="font-semibold tabular-nums text-slate-700 dark:text-slate-200">0 / 0 (0%)</span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="prog-n3-bar" class="h-full bg-sky-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-sm">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">N2</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-100">Core Business (ISA 400+ Benchmark)</span>
             </div>
+            <span id="prog-n2-text" class="font-semibold tabular-nums text-slate-700 dark:text-slate-200">0 / 0 (0%)</span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="prog-n2-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-sm">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300">N1</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-100">Advanced Business (ISA 480+ Benchmark)</span>
+            </div>
+            <span id="prog-n1-text" class="font-semibold tabular-nums text-slate-700 dark:text-slate-200">0 / 0 (0%)</span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="prog-n1-bar" class="h-full bg-violet-600 rounded-full transition-all duration-500" style="width: 0%"></div>
           </div>
         </div>
       </div>
 
-      <!-- Official Note Banner -->
       <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 p-4 sm:p-5 text-sm text-amber-900 dark:text-amber-200 leading-relaxed">
         <p class="font-semibold mb-1">Important Official Note on BJT vs. JLPT</p>
         <p>
           There is <strong>no strict 1:1 conversion table</strong> between the BJT and JLPT because they measure different skills (BJT focuses on workplace communication &amp; business context). However, Japan’s <strong>Immigration Services Agency (ISA)</strong> treats <strong>BJT 400+</strong> as JLPT N2-equivalent (10 Highly Skilled Professional points) and <strong>BJT 480+</strong> as JLPT N1-equivalent (15 HSP points).
         </p>
       </div>
-
-      <!-- BJT Score Bands Table -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-slate-50 dark:bg-slate-800/80 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              <tr>
-                <th class="px-5 py-3.5 font-semibold">BJT Level</th>
-                <th class="px-5 py-3.5 font-semibold">Score Band</th>
-                <th class="px-5 py-3.5 font-semibold">Approx. JLPT Focus</th>
-                <th class="px-5 py-3.5 font-semibold">Business Proficiency</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-              <tr>
-                <td class="px-5 py-3.5 font-bold text-slate-900 dark:text-white">J5</td>
-                <td class="px-5 py-3.5 tabular-nums text-slate-600 dark:text-slate-300">0 – 199</td>
-                <td class="px-5 py-3.5 text-slate-500 dark:text-slate-400">Below N3</td>
-                <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">Minimal business Japanese comprehension.</td>
-              </tr>
-              <tr>
-                <td class="px-5 py-3.5 font-bold text-slate-900 dark:text-white">J4</td>
-                <td class="px-5 py-3.5 tabular-nums text-slate-600 dark:text-slate-300">200 – 319</td>
-                <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300">N3 Foundation</span></td>
-                <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">Limited communication in familiar workplace routines.</td>
-              </tr>
-              <tr>
-                <td class="px-5 py-3.5 font-bold text-slate-900 dark:text-white">J3</td>
-                <td class="px-5 py-3.5 tabular-nums text-slate-600 dark:text-slate-300">320 – 419</td>
-                <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">N3 → N2 (400+: ISA N2 eq.)</span></td>
-                <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">Can handle routine emails, notices, and standard meetings.</td>
-              </tr>
-              <tr>
-                <td class="px-5 py-3.5 font-bold text-slate-900 dark:text-white">J2</td>
-                <td class="px-5 py-3.5 tabular-nums text-slate-600 dark:text-slate-300">420 – 529</td>
-                <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-violet-50 dark:bg-violet-950 text-violet-700 dark:text-violet-300">N2 → N1 (480+: ISA N1 eq.)</span></td>
-                <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">Solid command of keigo, formal reports, and workplace nuance.</td>
-              </tr>
-              <tr>
-                <td class="px-5 py-3.5 font-bold text-slate-900 dark:text-white">J1</td>
-                <td class="px-5 py-3.5 tabular-nums text-slate-600 dark:text-slate-300">530 – 599</td>
-                <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">N1+</span></td>
-                <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">High-level comprehension across complex business negotiations.</td>
-              </tr>
-              <tr>
-                <td class="px-5 py-3.5 font-bold text-indigo-600 dark:text-indigo-400">J1+</td>
-                <td class="px-5 py-3.5 tabular-nums text-slate-600 dark:text-slate-300">600 – 800</td>
-                <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">Native-level N1+</span></td>
-                <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">Full professional fluency in any Japanese business setting.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
     </section>
 
-    <!-- 5. SHARED QUIZ VIEW (Used for BJT Reading, Grammar Quiz, Kanji Quiz, Bookmarks) -->
+    <!-- 5. SHARED QUIZ VIEW -->
     <section id="view-quiz" class="hidden space-y-5 animate-fade-in">
-      <!-- Top Quiz Bar -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <button onclick="exitQuiz()" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -778,7 +808,6 @@
         </div>
       </div>
 
-      <!-- Progress Bar -->
       <div class="space-y-1.5">
         <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
           <span id="quiz-category-label" class="text-indigo-600 dark:text-indigo-400 font-semibold">Category</span>
@@ -789,24 +818,18 @@
         </div>
       </div>
 
-      <!-- Quiz Card -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
         <div id="quiz-passage-box" class="hidden whitespace-pre-line rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 sm:p-5 text-sm sm:text-base font-jp leading-relaxed text-slate-800 dark:text-slate-100"></div>
-
         <h3 id="quiz-question-text" class="font-jp text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed"></h3>
-
         <div id="quiz-hint-box" class="hidden rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 px-4 py-3 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
           <span class="font-bold">Hint:</span> <span id="quiz-hint-text"></span>
         </div>
-
         <div id="quiz-options" class="space-y-3"></div>
-
         <div id="quiz-feedback" class="hidden rounded-xl p-4 sm:p-5 border text-sm space-y-1.5 animate-fade-in">
           <p id="feedback-header" class="font-bold"></p>
           <p id="feedback-explanation-en" class="text-slate-700 dark:text-slate-200"></p>
           <p id="feedback-explanation-jp" class="font-jp text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
         </div>
-
         <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
           <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-indigo-400 disabled:opacity-40 transition">
             ← Previous
@@ -854,22 +877,9 @@
         </button>
       </div>
     </section>
-
-    <!-- 2. GRAMMAR TRAINER VIEW -->
-    <section id="view-grammar" class="hidden space-y-6 animate-fade-in">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Grammar Trainer (文法)</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            12 core business grammar patterns mapped from JLPT N3 to N1.
-          </p>
-        </div>
-      </div>
-      <div id="grammar-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-    </section>
   </main>
 
-  <!-- RESET CONFIRMATION MODAL -->
+  <!-- RESET MODAL -->
   <div id="modal-reset" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 max-w-sm w-full border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">Reset All Progress?</h3>
@@ -888,508 +898,74 @@
       reading: { label: 'General Reading (総合読解問題)', short: 'General Reading' },
     };
 
-    /* 36 High-Frequency Business & JLPT Kanji (9 N4, 9 N3, 9 N2, 9 N1) */
     const KANJI_ITEMS = [
-      // N4 (9)
       { id: 'k_n4_1', level: 'N4', tag: 'Core Office', kanji: '社', reading: 'シャ / やしろ', meaning: 'Company / Shrine', example: '会社（かいしゃ）', exampleEn: 'Company' },
       { id: 'k_n4_2', level: 'N4', tag: 'Meetings', kanji: '会', reading: 'カイ / あう', meaning: 'Meeting / Association', example: '会議（かいぎ）', exampleEn: 'Meeting / Conference' },
-      { id: 'k_n4_3', level: 'N4', tag: 'Core Office', kanji: '員', reading: 'イン', meaning: 'Staff / Member', example: '社員（しゃいん）', exampleEn: 'Company employee' },
-      { id: 'k_n4_4', level: 'N4', tag: 'Work', kanji: '仕', reading: 'シ / つかえる', meaning: 'Serve / Do work', example: '仕事（しごと）', exampleEn: 'Work / Job' },
-      { id: 'k_n4_5', level: 'N4', tag: 'Communication', kanji: '送', reading: 'ソウ / おくる', meaning: 'Send / Transmit', example: '送信（そうしん）', exampleEn: 'Transmission / Sending' },
-      { id: 'k_n4_6', level: 'N4', tag: 'Planning', kanji: '始', reading: 'シ / はじまる', meaning: 'Begin / Start', example: '開始（かいし）', exampleEn: 'Start / Commencement' },
-      { id: 'k_n4_7', level: 'N4', tag: 'Planning', kanji: '終', reading: 'シュウ / おわる', meaning: 'End / Finish', example: '終了（しゅうりょう）', exampleEn: 'End / Completion' },
-      { id: 'k_n4_8', level: 'N4', tag: 'Email', kanji: '答', reading: 'トウ / こたえる', meaning: 'Answer / Reply', example: '回答（かいとう）', exampleEn: 'Reply / Answer' },
-      { id: 'k_n4_9', level: 'N4', tag: 'Documents', kanji: '紙', reading: 'シ / かみ', meaning: 'Paper', example: '用紙（ようし）', exampleEn: 'Form / Blank sheet' },
-      // N3 (9)
       { id: 'k1', level: 'N3', tag: 'Communication', kanji: '連絡', reading: 'れんらく', meaning: 'Contact / Communication', example: '早急にご連絡いたします。', exampleEn: 'I will contact you promptly.' },
       { id: 'k2', level: 'N3', tag: 'Verification', kanji: '確認', reading: 'かくにん', meaning: 'Confirmation / Verification', example: '内容をご確認のうえご返信ください。', exampleEn: 'Please reply after confirming the contents.' },
-      { id: 'k3', level: 'N3', tag: 'Requests', kanji: '依頼', reading: 'いらい', meaning: 'Request / Commission', example: '資料作成を依頼されました。', exampleEn: 'I was asked to prepare the documents.' },
-      { id: 'k4', level: 'N3', tag: 'Reporting', kanji: '報告', reading: 'ほうこく', meaning: 'Report (internal)', example: '上司に経過を報告します。', exampleEn: 'I will report progress to my boss.' },
-      { id: 'k5', level: 'N3', tag: 'Deadlines', kanji: '提出', reading: 'ていしゅつ', meaning: 'Submission', example: '企画書を金曜日までに提出する。', exampleEn: 'Submit the proposal by Friday.' },
-      { id: 'k6', level: 'N3', tag: 'Scheduling', kanji: '予定', reading: 'よてい', meaning: 'Schedule / Plan', example: '明日の会議の予定を変更する。', exampleEn: 'Change tomorrow’s meeting schedule.' },
-      { id: 'k_n3_7', level: 'N3', tag: 'Planning', kanji: '準備', reading: 'じゅんび', meaning: 'Preparation', example: '会議の準備が整いました。', exampleEn: 'Preparations for the meeting are ready.' },
-      { id: 'k_n3_8', level: 'N3', tag: 'Management', kanji: '管理', reading: 'かんり', meaning: 'Management / Control', example: '在庫管理を徹底する。', exampleEn: 'Enforce thorough inventory management.' },
-      { id: 'k_n3_9', level: 'N3', tag: 'Office', kanji: '担当', reading: 'たんとう', meaning: 'Person in charge', example: '営業部の担当に確認します。', exampleEn: 'I will check with the sales rep.' },
-      // N2 (9)
       { id: 'k7', level: 'N2', tag: 'Approval', kanji: '承認', reading: 'しょうにん', meaning: 'Approval / Authorization', example: '部長の承認を得る必要があります。', exampleEn: 'We need to obtain the manager’s approval.' },
-      { id: 'k8', level: 'N2', tag: 'Coordination', kanji: '調整', reading: 'ちょうせい', meaning: 'Adjustment / Coordination', example: '関係者間で日程を調整します。', exampleEn: 'Coordinate the schedule among stakeholders.' },
-      { id: 'k9', level: 'N2', tag: 'Logistics', kanji: '納期', reading: 'のうき', meaning: 'Delivery Deadline', example: '納期の短縮が可能か確認中です。', exampleEn: 'Checking if the delivery deadline can be shortened.' },
-      { id: 'k10', level: 'N2', tag: 'Finance', kanji: '振込', reading: 'ふりこみ', meaning: 'Bank Transfer', example: 'お振込の確認が取れました。', exampleEn: 'We have confirmed your bank transfer.' },
-      { id: 'k11', level: 'N2', tag: 'Sales', kanji: '見積', reading: 'みつもり', meaning: 'Quotation / Estimate', example: 'お見積書をPDFで送付いたします。', exampleEn: 'I am sending the quotation as a PDF.' },
-      { id: 'k12', level: 'N2', tag: 'Decision', kanji: '検討', reading: 'けんとう', meaning: 'Consideration / Review', example: '前向きに検討させていただきます。', exampleEn: 'We will consider it positively.' },
-      { id: 'k_n2_7', level: 'N2', tag: 'Finance', kanji: '契約', reading: 'けいやく', meaning: 'Contract / Agreement', example: '来月より新規契約を開始します。', exampleEn: 'We will start the new contract next month.' },
-      { id: 'k_n2_8', level: 'N2', tag: 'Finance', kanji: '予算', reading: 'よさん', meaning: 'Budget', example: '来期の予算案を提出しました。', exampleEn: 'I submitted next term’s budget draft.' },
-      { id: 'k_n2_9', level: 'N2', tag: 'Finance', kanji: '請求', reading: 'せいきゅう', meaning: 'Billing / Invoice', example: '月末締めで請求書を発行する。', exampleEn: 'Issue an invoice closing at month-end.' },
-      // N1 (9)
       { id: 'k13', level: 'N1', tag: 'Legal', kanji: '締結', reading: 'ていけつ', meaning: 'Conclusion (of a contract)', example: '秘密保持契約を締結しました。', exampleEn: 'We concluded a non-disclosure agreement.' },
-      { id: 'k14', level: 'N1', tag: 'Governance', kanji: '稟議', reading: 'りんぎ', meaning: 'Internal Approval Process', example: '稟議書を回覧して決裁を得る。', exampleEn: 'Circulate the approval memo for sign-off.' },
-      { id: 'k15', level: 'N1', tag: 'Policy', kanji: '措置', reading: 'そち', meaning: 'Measure / Action Taken', example: '再発防止の措置を講じる。', exampleEn: 'Implement measures to prevent recurrence.' },
-      { id: 'k16', level: 'N1', tag: 'Compliance', kanji: '遵守', reading: 'じゅんしゅ', meaning: 'Compliance / Adherence', example: '法令遵守（コンプライアンス）の徹底。', exampleEn: 'Thorough legal compliance.' },
-      { id: 'k17', level: 'N1', tag: 'Career', kanji: '携わる', reading: 'たずさわる', meaning: 'To be engaged / involved in', example: '新規事業の立ち上げに携わる。', exampleEn: 'Be involved in launching a new business.' },
-      { id: 'k18', level: 'N1', tag: 'Operations', kanji: '遂行', reading: 'すいこう', meaning: 'Execution / Accomplishment', example: '任務を確実に遂行する。', exampleEn: 'Reliably execute one’s duties.' },
-      { id: 'k_n1_7', level: 'N1', tag: 'Formal', kanji: '鑑みる', reading: 'かんがみる', meaning: 'To take into account / in light of', example: '昨今の情勢に鑑みて判断する。', exampleEn: 'Judge in light of recent circumstances.' },
-      { id: 'k_n1_8', level: 'N1', tag: 'Finance', kanji: '猶予', reading: 'ゆうよ', meaning: 'Grace period / Postponement', example: '支払いの猶予を申し出る。', exampleEn: 'Request a grace period for payment.' },
-      { id: 'k_n1_9', level: 'N1', tag: 'Legal', kanji: '履行', reading: 'りこう', meaning: 'Fulfillment (of contract/duty)', example: '契約義務を誠実に履行する。', exampleEn: 'Faithfully fulfill contractual obligations.' },
-      // Expanded Kanji Bank: N4 (11 more -> 20 total)
-      { id: 'k_n4_10', level: 'N4', tag: 'Time', kanji: '週', reading: 'シュウ', meaning: 'Week', example: '毎週月曜日に会議がある。', exampleEn: 'There is a meeting every Monday.' },
-      { id: 'k_n4_11', level: 'N4', tag: 'Time', kanji: '曜', reading: 'ヨウ', meaning: 'Day of the week', example: '曜日を確認してください。', exampleEn: 'Please check the day of the week.' },
-      { id: 'k_n4_12', level: 'N4', tag: 'Office', kanji: '室', reading: 'シツ / むろ', meaning: 'Room', example: '会議室を予約しました。', exampleEn: 'I reserved a conference room.' },
-      { id: 'k_n4_13', level: 'N4', tag: 'Core', kanji: '働', reading: 'ドウ / はたらく', meaning: 'Work / Labor', example: '東京の支社で働いています。', exampleEn: 'I work at the Tokyo branch.' },
-      { id: 'k_n4_14', level: 'N4', tag: 'Finance', kanji: '売', reading: 'バイ / うる', meaning: 'Sell', example: '新製品を販売する。', exampleEn: 'Sell a new product.' },
-      { id: 'k_n4_15', level: 'N4', tag: 'Finance', kanji: '買', reading: 'バイ / かう', meaning: 'Buy', example: '備品を買っておきます。', exampleEn: 'I will buy office supplies.' },
-      { id: 'k_n4_16', level: 'N4', tag: 'Communication', kanji: '借', reading: 'シャク / かりる', meaning: 'Borrow / Rent', example: '会議室を借ります。', exampleEn: 'We will rent a conference room.' },
-      { id: 'k_n4_17', level: 'N4', tag: 'Communication', kanji: '貸', reading: 'タイ / かす', meaning: 'Lend / Rent out', example: '資料を貸してください。', exampleEn: 'Please lend me the materials.' },
-      { id: 'k_n4_18', level: 'N4', tag: 'Docs', kanji: '写', reading: 'シャ / うつす', meaning: 'Copy / Photograph', example: '契約書の写しを送る。', exampleEn: 'Send a copy of the contract.' },
-      { id: 'k_n4_19', level: 'N4', tag: 'Travel', kanji: '発', reading: 'ハツ / たつ', meaning: 'Departure / Emit', example: '10時発の新幹線に乗る。', exampleEn: 'Board the 10:00 Shinkansen.' },
-      { id: 'k_n4_20', level: 'N4', tag: 'Travel', kanji: '着', reading: 'チャク / つく', meaning: 'Arrival / Wear', example: '到着次第ご連絡します。', exampleEn: 'I will contact you upon arrival.' },
-      // Expanded Kanji Bank: N3 (11 more -> 20 total)
-      { id: 'k_n3_10', level: 'N3', tag: 'Core', kanji: '決', reading: 'ケツ / きめる', meaning: 'Decide', example: '決定事項を共有します。', exampleEn: 'Share the decided items.' },
-      { id: 'k_n3_11', level: 'N3', tag: 'Core', kanji: '定', reading: 'テイ / さだめる', meaning: 'Fix / Establish', example: '定例会議を開く。', exampleEn: 'Hold a regular meeting.' },
-      { id: 'k_n3_12', level: 'N3', tag: 'Communication', kanji: '伝', reading: 'デン / つたえる', meaning: 'Transmit / Convey', example: '担当者に伝言を伝える。', exampleEn: 'Pass a message to the person in charge.' },
-      { id: 'k_n3_13', level: 'N3', tag: 'Docs', kanji: '記', reading: 'キ / しるす', meaning: 'Write down / Record', example: '記名と捺印をお願いします。', exampleEn: 'Please sign and stamp.' },
-      { id: 'k_n3_14', level: 'N3', tag: 'Docs', kanji: '録', reading: 'ロク', meaning: 'Record / Minutes', example: '議事録を作成する。', exampleEn: 'Create meeting minutes.' },
-      { id: 'k_n3_15', level: 'N3', tag: 'Sales', kanji: '客', reading: 'キャク', meaning: 'Guest / Customer', example: 'お客様を会議室へ案内する。', exampleEn: 'Escort the client to the meeting room.' },
-      { id: 'k_n3_16', level: 'N3', tag: 'Finance', kanji: '費', reading: 'ヒ / ついやす', meaning: 'Expense / Cost', example: '交通費を精算する。', exampleEn: 'Settle transportation expenses.' },
-      { id: 'k_n3_17', level: 'N3', tag: 'Finance', kanji: '税', reading: 'ゼイ', meaning: 'Tax', example: '消費税込みの金額です。', exampleEn: 'The price includes consumption tax.' },
-      { id: 'k_n3_18', level: 'N3', tag: 'HR', kanji: '勤', reading: 'キン / つとめる', meaning: 'Work / Duty / Serve', example: '勤怠管理システムを使う。', exampleEn: 'Use the attendance management system.' },
-      { id: 'k_n3_19', level: 'N3', tag: 'Operations', kanji: '済', reading: 'サイ / すむ', meaning: 'Finish / Settle', example: '支払いが済みました。', exampleEn: 'Payment has been completed.' },
-      { id: 'k_n3_20', level: 'N3', tag: 'Core', kanji: '全', reading: 'ゼン / すべて', meaning: 'All / Whole', example: '全社員に周知する。', exampleEn: 'Inform all employees.' },
-      // Expanded Kanji Bank: N2 (11 more -> 20 total)
-      { id: 'k_n2_10', level: 'N2', tag: 'Finance', kanji: '損', reading: 'ソン / そこなう', meaning: 'Loss / Damage', example: '損失を最小限に抑える。', exampleEn: 'Minimize the loss.' },
-      { id: 'k_n2_11', level: 'N2', tag: 'Finance', kanji: '益', reading: 'エキ', meaning: 'Profit / Benefit', example: '今期の営業利益が増加した。', exampleEn: 'Operating profit increased this term.' },
-      { id: 'k_n2_12', level: 'N2', tag: 'Logistics', kanji: '輸', reading: 'ユ', meaning: 'Transport / Export', example: '海外へ製品を輸出する。', exampleEn: 'Export products overseas.' },
-      { id: 'k_n2_13', level: 'N2', tag: 'Planning', kanji: '規', reading: 'キ', meaning: 'Rule / Standard', example: '社内規定を確認する。', exampleEn: 'Check internal company regulations.' },
-      { id: 'k_n2_14', level: 'N2', tag: 'Operations', kanji: '維', reading: 'イ', meaning: 'Maintain', example: '品質を維持・向上させる。', exampleEn: 'Maintain and improve quality.' },
-      { id: 'k_n2_15', level: 'N2', tag: 'HR', kanji: '績', reading: 'セキ', meaning: 'Achievements / Results', example: '今期の業績を振り返る。', exampleEn: 'Review this term’s business performance.' },
-      { id: 'k_n2_16', level: 'N2', tag: 'Decision', kanji: '評', reading: 'ヒョウ', meaning: 'Evaluate / Review', example: '人事評価の面談を行う。', exampleEn: 'Conduct a performance evaluation interview.' },
-      { id: 'k_n2_17', level: 'N2', tag: 'Sales', kanji: '競', reading: 'キョウ / きそう', meaning: 'Compete', example: '競合他社の動向を調べる。', exampleEn: 'Research competitors’ trends.' },
-      { id: 'k_n2_18', level: 'N2', tag: 'Management', kanji: '統', reading: 'トウ / すべる', meaning: 'Unite / Supervise', example: '各部門を統合する。', exampleEn: 'Integrate each department.' },
-      { id: 'k_n2_19', level: 'N2', tag: 'Formal', kanji: '拝', reading: 'ハイ / おがむ', meaning: 'Humbly receive/view', example: '資料を拝見いたしました。', exampleEn: 'I have respectfully reviewed the document.' },
-      { id: 'k_n2_20', level: 'N2', tag: 'Formal', kanji: '承', reading: 'ショウ / うけたまわる', meaning: 'Consent / Acknowledge', example: 'ご依頼を承りました。', exampleEn: 'We have accepted your request.' },
-      // Expanded Kanji Bank: N1 (11 more -> 20 total)
-      { id: 'k_n1_10', level: 'N1', tag: 'Legal', kanji: '違', reading: 'イ / ちがう', meaning: 'Violate / Differ', example: '契約違反に該当する。', exampleEn: 'Constitutes a breach of contract.' },
-      { id: 'k_n1_11', level: 'N1', tag: 'Finance', kanji: '債', reading: 'サイ', meaning: 'Debt / Bond', example: '売掛債権を回収する。', exampleEn: 'Collect accounts receivable.' },
-      { id: 'k_n1_12', level: 'N1', tag: 'Legal', kanji: '賠', reading: 'バイ', meaning: 'Compensation', example: '損害賠償を請求する。', exampleEn: 'Claim damages / compensation.' },
-      { id: 'k_n1_13', level: 'N1', tag: 'Governance', kanji: '監', reading: 'カン', meaning: 'Audit / Supervise', example: '内部監査を実施する。', exampleEn: 'Conduct an internal audit.' },
-      { id: 'k_n1_14', level: 'N1', tag: 'Strategy', kanji: '徹', reading: 'テツ', meaning: 'Thorough / Penetrate', example: '情報管理を徹底する。', exampleEn: 'Enforce thorough information management.' },
-      { id: 'k_n1_15', level: 'N1', tag: 'Formal', kanji: '弊', reading: 'ヘイ', meaning: 'Our (humble) / Evil', example: '弊社は東京に本社を置く。', exampleEn: 'Our company is headquartered in Tokyo.' },
-      { id: 'k_n1_16', level: 'N1', tag: 'Formal', kanji: '賜', reading: 'シ / たまわる', meaning: 'Receive / Bestow (honorific)', example: '格別のご高配を賜り感謝申し上げます。', exampleEn: 'Thank you for your exceptional consideration.' },
-      { id: 'k_n1_17', level: 'N1', tag: 'Policy', kanji: '撤', reading: 'テツ', meaning: 'Withdraw / Revoke', example: '市場からの撤退を決断する。', exampleEn: 'Decide to withdraw from the market.' },
-      { id: 'k_n1_18', level: 'N1', tag: 'Operations', kanji: '滞', reading: 'タイ / とどこおる', meaning: 'Stagnate / Delay', example: '業務が滞っている。', exampleEn: 'Work is stalled / delayed.' },
-      { id: 'k_n1_19', level: 'N1', tag: 'HR', kanji: '嘱', reading: 'ショク', meaning: 'Entrust / Part-time contract', example: '嘱託社員として再雇用する。', exampleEn: 'Re-employ as a contract advisor.' },
-      { id: 'k_n1_20', level: 'N1', tag: 'Legal', kanji: '免', reading: 'メン / まぬかれる', meaning: 'Exempt / Dismiss', example: '責任を免れることはできない。', exampleEn: 'Cannot escape responsibility.' },
     ];
 
-    /* 80 High-Frequency JLPT & Business Vocabulary Items (20 N4, 20 N3, 20 N2, 20 N1) */
     const VOCAB_ITEMS = [
-      // N4 (10)
       { id: 'vo_n4_1', level: 'N4', tag: 'Office', kanji: '会議室', reading: 'かいぎしつ', meaning: 'Conference room', example: '第1会議室に集まってください。', exampleEn: 'Please gather in Conference Room 1.' },
-      { id: 'vo_n4_2', level: 'N4', tag: 'Office', kanji: '残業', reading: 'ざんぎょう', meaning: 'Overtime work', example: '今日は2時間ほど残業します。', exampleEn: 'I will work about 2 hours of overtime today.' },
-      { id: 'vo_n4_3', level: 'N4', tag: 'Email', kanji: '返事', reading: 'へんじ', meaning: 'Reply / Answer', example: 'お返事をお待ちしております。', exampleEn: 'I look forward to your reply.' },
-      { id: 'vo_n4_4', level: 'N4', tag: 'Core', kanji: '準備', reading: 'じゅんび', meaning: 'Preparation', example: '明日のプレゼンの準備をする。', exampleEn: 'Prepare for tomorrow’s presentation.' },
-      { id: 'vo_n4_5', level: 'N4', tag: 'Core', kanji: '急ぐ', reading: 'いそぐ', meaning: 'To hurry', example: '急いで資料を送ります。', exampleEn: 'I will send the document in a hurry.' },
-      { id: 'vo_n4_6', level: 'N4', tag: 'Schedule', kanji: '遅れる', reading: 'おくれる', meaning: 'To be late / delayed', example: '電車が遅延して遅れます。', exampleEn: 'I will be late due to a train delay.' },
-      { id: 'vo_n4_7', level: 'N4', tag: 'Office', kanji: '受付', reading: 'うけつけ', meaning: 'Reception desk', example: '1階の受付でお待ちください。', exampleEn: 'Please wait at the 1st-floor reception.' },
-      { id: 'vo_n4_8', level: 'N4', tag: 'Travel', kanji: '出張', reading: 'しゅっちょう', meaning: 'Business trip', example: '来週大阪へ出張します。', exampleEn: 'I am going on a business trip to Osaka next week.' },
-      { id: 'vo_n4_9', level: 'N4', tag: 'Communication', kanji: '伝える', reading: 'つたえる', meaning: 'To convey / pass on', example: '部長に伝言を伝えます。', exampleEn: 'I will pass the message to the manager.' },
-      { id: 'vo_n4_10', level: 'N4', tag: 'Office', kanji: '部長', reading: 'ぶちょう', meaning: 'Department manager', example: '田中部長は外出中です。', exampleEn: 'Manager Tanaka is out of the office.' },
-      // N3 (10)
       { id: 'vo_n3_1', level: 'N3', tag: 'Email', kanji: '添付', reading: 'てんぷ', meaning: 'Attachment (file)', example: '見積書を添付いたしました。', exampleEn: 'I have attached the quotation.' },
-      { id: 'vo_n3_2', level: 'N3', tag: 'Sales', kanji: '取引先', reading: 'とりひきさき', meaning: 'Client / Business partner', example: '大切な取引先を訪問します。', exampleEn: 'I will visit an important client.' },
-      { id: 'vo_n3_3', level: 'N3', tag: 'Docs', kanji: '資料', reading: 'しりょう', meaning: 'Documents / Materials', example: '会議用の資料を印刷する。', exampleEn: 'Print the materials for the meeting.' },
-      { id: 'vo_n3_4', level: 'N3', tag: 'Schedule', kanji: '締切', reading: 'しめきり', meaning: 'Deadline / Cutoff', example: '応募の締切は今月末です。', exampleEn: 'The application deadline is the end of this month.' },
-      { id: 'vo_n3_5', level: 'N3', tag: 'Office', kanji: '欠席', reading: 'けっせき', meaning: 'Absence (from meeting)', example: '明日の定例会は欠席します。', exampleEn: 'I will be absent from tomorrow’s regular meeting.' },
-      { id: 'vo_n3_6', level: 'N3', tag: 'Finance', kanji: '領収書', reading: 'りょうしゅうしょ', meaning: 'Receipt', example: '領収書を経理部に提出する。', exampleEn: 'Submit the receipt to accounting.' },
-      { id: 'vo_n3_7', level: 'N3', tag: 'Operations', kanji: '在庫', reading: 'ざいこ', meaning: 'Inventory / Stock', example: '商品の在庫を確認します。', exampleEn: 'I will check the product inventory.' },
-      { id: 'vo_n3_8', level: 'N3', tag: 'Communication', kanji: '相談', reading: 'そうだん', meaning: 'Consultation / Discussion', example: '少しご相談したいことがあります。', exampleEn: 'There is something I would like to consult you on.' },
-      { id: 'vo_n3_9', level: 'N3', tag: 'Core', kanji: '目的', reading: 'もくてき', meaning: 'Purpose / Objective', example: 'プロジェクトの目的を共有する。', exampleEn: 'Share the objective of the project.' },
-      { id: 'vo_n3_10', level: 'N3', tag: 'Change', kanji: '変更', reading: 'へんこう', meaning: 'Change / Modification', example: '日程の変更をお願いします。', exampleEn: 'Please change the schedule.' },
-      // N2 (10)
       { id: 'vo_n2_1', level: 'N2', tag: 'Keigo', kanji: '承知', reading: 'しょうち', meaning: 'Acknowledgment / Consent', example: '承知いたしました。', exampleEn: 'Understood / Certainly.' },
-      { id: 'vo_n2_2', level: 'N2', tag: 'Email', kanji: '送付', reading: 'そうふ', meaning: 'Sending / Dispatching (formal)', example: '契約書を郵送にて送付します。', exampleEn: 'We will send the contract by mail.' },
-      { id: 'vo_n2_3', level: 'N2', tag: 'Operations', kanji: '手配', reading: 'てはい', meaning: 'Arrangement / Procurement', example: '会場の手配が完了しました。', exampleEn: 'Arrangements for the venue are complete.' },
-      { id: 'vo_n2_4', level: 'N2', tag: 'Policy', kanji: '方針', reading: 'ほうしん', meaning: 'Policy / Direction', example: '来年度の営業方針を発表する。', exampleEn: 'Announce next year’s sales policy.' },
-      { id: 'vo_n2_5', level: 'N2', tag: 'Decision', kanji: '合意', reading: 'ごうい', meaning: 'Mutual agreement', example: '双方の合意を得て進めます。', exampleEn: 'We will proceed with mutual agreement.' },
-      { id: 'vo_n2_6', level: 'N2', tag: 'Finance', kanji: '精算', reading: 'せいさん', meaning: 'Settlement / Reimbursement', example: '出張旅費を精算する。', exampleEn: 'Settle business trip expenses.' },
-      { id: 'vo_n2_7', level: 'N2', tag: 'Keigo', kanji: 'ご多忙', reading: 'ごたぼう', meaning: 'Being very busy (respectful)', example: 'ご多忙のところ恐れ入ります。', exampleEn: 'I apologize for troubling you while busy.' },
-      { id: 'vo_n2_8', level: 'N2', tag: 'HR', kanji: '研修', reading: 'けんしゅう', meaning: 'Training / Workshop', example: '新入社員研修を実施します。', exampleEn: 'We will conduct new employee training.' },
-      { id: 'vo_n2_9', level: 'N2', tag: 'Sales', kanji: '顧客', reading: 'こきゃく', meaning: 'Customer / Client', example: '顧客満足度の向上を目指す。', exampleEn: 'Aim to improve customer satisfaction.' },
-      { id: 'vo_n2_10', level: 'N2', tag: 'Quality', kanji: '改善', reading: 'かいぜん', meaning: 'Improvement', example: '業務フローの改善を提案する。', exampleEn: 'Propose an improvement to the workflow.' },
-      // N1 (10)
       { id: 'vo_n1_1', level: 'N1', tag: 'Formal', kanji: '早急', reading: 'さっきゅう', meaning: 'Urgent / Prompt', example: '早急な対応が求められています。', exampleEn: 'A prompt response is required.' },
-      { id: 'vo_n1_2', level: 'N1', tag: 'Negotiation', kanji: '折衝', reading: 'せっしょう', meaning: 'Negotiation / Bargaining', example: '先方との折衝を粘り強く行う。', exampleEn: 'Persistently conduct negotiations with the other party.' },
-      { id: 'vo_n1_3', level: 'N1', tag: 'Formal', kanji: '概ね', reading: 'おおむね', meaning: 'Generally / For the most part', example: '提案は概ね承認されました。', exampleEn: 'The proposal was generally approved.' },
-      { id: 'vo_n1_4', level: 'N1', tag: 'Finance', kanji: '計上', reading: 'けいじょう', meaning: 'Appropriation / Booking (accounting)', example: '売上を今期に計上する。', exampleEn: 'Record the sales in the current term.' },
-      { id: 'vo_n1_5', level: 'N1', tag: 'Risk', kanji: '被る', reading: 'こうむる', meaning: 'To suffer / incur (loss)', example: '多大な損失を被ることになった。', exampleEn: 'We ended up incurring a massive loss.' },
-      { id: 'vo_n1_6', level: 'N1', tag: 'Legal', kanji: '瑕疵', reading: 'かし', meaning: 'Defect / Flaw (legal)', example: '納品物に瑕疵が見つかった。', exampleEn: 'A defect was found in the delivered goods.' },
-      { id: 'vo_n1_7', level: 'N1', tag: 'Formal', kanji: '周知', reading: 'しゅうち', meaning: 'Making widely known', example: '新ルールを全社員に周知する。', exampleEn: 'Inform all employees of the new rule.' },
-      { id: 'vo_n1_8', level: 'N1', tag: 'HR', kanji: '赴任', reading: 'ふにん', meaning: 'Proceeding to a new post', example: '来月シンガポールへ赴任します。', exampleEn: 'I will transfer to my new post in Singapore next month.' },
-      { id: 'vo_n1_9', level: 'N1', tag: 'Formal', kanji: '暫定', reading: 'ざんてい', meaning: 'Provisional / Tentative', example: '暫定的なスケジュールを共有する。', exampleEn: 'Share a tentative schedule.' },
-      { id: 'vo_n1_10', level: 'N1', tag: 'Strategy', kanji: '抜本的', reading: 'ばっぽんてき', meaning: 'Drastic / Fundamental', example: '抜本的な見直しが必要である。', exampleEn: 'A fundamental review is necessary.' },
-      // Expanded Vocab Bank: N4 (10 more -> 20 total)
-      { id: 'vo_n4_11', level: 'N4', tag: 'Office', kanji: '課長', reading: 'かちょう', meaning: 'Section manager', example: '佐藤課長に相談します。', exampleEn: 'I will consult Section Manager Sato.' },
-      { id: 'vo_n4_12', level: 'N4', tag: 'Office', kanji: '社長', reading: 'しゃちょう', meaning: 'Company president', example: '社長の挨拶が始まります。', exampleEn: 'The president’s greeting is starting.' },
-      { id: 'vo_n4_13', level: 'N4', tag: 'Office', kanji: '支店', reading: 'してん', meaning: 'Branch office', example: '福岡支店へ電話します。', exampleEn: 'I will call the Fukuoka branch.' },
-      { id: 'vo_n4_14', level: 'N4', tag: 'Office', kanji: '本社', reading: 'ほんしゃ', meaning: 'Head office / HQ', example: '来月本社で会議があります。', exampleEn: 'There is a meeting at HQ next month.' },
-      { id: 'vo_n4_15', level: 'N4', tag: 'Docs', kanji: '書類', reading: 'しょるい', meaning: 'Documents / Paperwork', example: '必要な書類をそろえる。', exampleEn: 'Gather the necessary documents.' },
-      { id: 'vo_n4_16', level: 'N4', tag: 'Communication', kanji: '住所', reading: 'じゅうしょ', meaning: 'Address', example: '新しい住所を記入する。', exampleEn: 'Fill in the new address.' },
-      { id: 'vo_n4_17', level: 'N4', tag: 'Schedule', kanji: '予定表', reading: 'よていひょう', meaning: 'Schedule / Timetable', example: '予定表をメールで送ります。', exampleEn: 'I will email the schedule.' },
-      { id: 'vo_n4_18', level: 'N4', tag: 'Communication', kanji: '質問', reading: 'しつもん', meaning: 'Question', example: 'ご質問はありますか。', exampleEn: 'Do you have any questions?' },
-      { id: 'vo_n4_19', level: 'N4', tag: 'Core', kanji: '調べる', reading: 'しらべる', meaning: 'To investigate / look up', example: '原因を調べております。', exampleEn: 'We are investigating the cause.' },
-      { id: 'vo_n4_20', level: 'N4', tag: 'Office', kanji: '休憩', reading: 'きゅうけい', meaning: 'Break / Rest', example: '12時から休憩に入ります。', exampleEn: 'I will take a break from 12:00.' },
-      // Expanded Vocab Bank: N3 (10 more -> 20 total)
-      { id: 'vo_n3_11', level: 'N3', tag: 'Docs', kanji: '議事録', reading: 'ぎじろく', meaning: 'Meeting minutes', example: '会議後に議事録を共有する。', exampleEn: 'Share the meeting minutes after the meeting.' },
-      { id: 'vo_n3_12', level: 'N3', tag: 'Email', kanji: '返信', reading: 'へんしん', meaning: 'Reply (email/message)', example: 'ご返信ありがとうございます。', exampleEn: 'Thank you for your reply.' },
-      { id: 'vo_n3_13', level: 'N3', tag: 'Schedule', kanji: '延期', reading: 'えんき', meaning: 'Postponement', example: '悪天候のため延期します。', exampleEn: 'Postponed due to bad weather.' },
-      { id: 'vo_n3_14', level: 'N3', tag: 'Schedule', kanji: '中止', reading: 'ちゅうし', meaning: 'Cancellation', example: '本日のイベントは中止です。', exampleEn: 'Today’s event is canceled.' },
-      { id: 'vo_n3_15', level: 'N3', tag: 'Sales', kanji: '金額', reading: 'きんがく', meaning: 'Amount of money', example: '合計金額をご確認ください。', exampleEn: 'Please check the total amount.' },
-      { id: 'vo_n3_16', level: 'N3', tag: 'Core', kanji: '解決', reading: 'かいけつ', meaning: 'Resolution / Solution', example: '問題を早急に解決する。', exampleEn: 'Resolve the problem promptly.' },
-      { id: 'vo_n3_17', level: 'N3', tag: 'Core', kanji: '原因', reading: 'げんいん', meaning: 'Cause / Origin', example: 'エラーの原因を特定した。', exampleEn: 'Identified the cause of the error.' },
-      { id: 'vo_n3_18', level: 'N3', tag: 'Office', kanji: '出席', reading: 'しゅっせき', meaning: 'Attendance', example: '総会に出席いたします。', exampleEn: 'I will attend the general meeting.' },
-      { id: 'vo_n3_19', level: 'N3', tag: 'Communication', kanji: '通知', reading: 'つうち', meaning: 'Notice / Notification', example: '社内通知を確認してください。', exampleEn: 'Please check the internal notice.' },
-      { id: 'vo_n3_20', level: 'N3', tag: 'Operations', kanji: '完成', reading: 'かんせい', meaning: 'Completion', example: '製品が無事に完成しました。', exampleEn: 'The product was completed safely.' },
-      // Expanded Vocab Bank: N2 (10 more -> 20 total)
-      { id: 'vo_n2_11', level: 'N2', tag: 'Sales', kanji: '納品', reading: 'のうひん', meaning: 'Delivery of goods', example: '今月中に納品可能です。', exampleEn: 'Delivery is possible within this month.' },
-      { id: 'vo_n2_12', level: 'N2', tag: 'Sales', kanji: '発注', reading: 'はっちゅう', meaning: 'Placing an order', example: '追加の部品を発注しました。', exampleEn: 'I placed an order for additional parts.' },
-      { id: 'vo_n2_13', level: 'N2', tag: 'Sales', kanji: '受注', reading: 'じゅちゅう', meaning: 'Receiving an order', example: '大型案件を受注した。', exampleEn: 'We won/received a large order.' },
-      { id: 'vo_n2_14', level: 'N2', tag: 'Finance', kanji: '入金', reading: 'にゅうきん', meaning: 'Payment / Deposit received', example: 'ご入金を確認いたしました。', exampleEn: 'We have confirmed your payment.' },
-      { id: 'vo_n2_15', level: 'N2', tag: 'Finance', kanji: '売上', reading: 'うりあげ', meaning: 'Sales revenue', example: '売上が前年比20%増となった。', exampleEn: 'Sales grew 20% year-over-year.' },
-      { id: 'vo_n2_16', level: 'N2', tag: 'Operations', kanji: '徹底', reading: 'てってい', meaning: 'Thoroughness', example: '安全管理を徹底してください。', exampleEn: 'Please enforce thorough safety management.' },
-      { id: 'vo_n2_17', level: 'N2', tag: 'Management', kanji: '進捗', reading: 'しんちょく', meaning: 'Progress', example: '案件の進捗を報告します。', exampleEn: 'I will report the project progress.' },
-      { id: 'vo_n2_18', level: 'N2', tag: 'Keigo', kanji: '拝見', reading: 'はいけん', meaning: 'Humbly looking at / reading', example: 'メールを拝見しました。', exampleEn: 'I have read your email.' },
-      { id: 'vo_n2_19', level: 'N2', tag: 'Keigo', kanji: '伺う', reading: 'うかがう', meaning: 'Humbly visit / ask', example: '明日14時にお伺いします。', exampleEn: 'I will visit you tomorrow at 2:00 PM.' },
-      { id: 'vo_n2_20', level: 'N2', tag: 'HR', kanji: '異動', reading: 'いどう', meaning: 'Personnel transfer', example: '営業部への異動が決まった。', exampleEn: 'My transfer to sales was decided.' },
-      // Expanded Vocab Bank: N1 (10 more -> 20 total)
-      { id: 'vo_n1_11', level: 'N1', tag: 'Formal', kanji: 'ご高配', reading: 'ごこうはい', meaning: 'Kind consideration (very formal)', example: '平素は格別のご高配を賜り厚く御礼申し上げます。', exampleEn: 'Thank you sincerely for your continued kind patronage.' },
-      { id: 'vo_n1_12', level: 'N1', tag: 'Formal', kanji: '勘案', reading: 'かんあん', meaning: 'Taking into consideration', example: '諸般の事情を勘案し決定した。', exampleEn: 'Decided after taking all circumstances into account.' },
-      { id: 'vo_n1_13', level: 'N1', tag: 'Governance', kanji: '決裁', reading: 'けっさい', meaning: 'Final approval / Authorization', example: '役員の決裁が下りました。', exampleEn: 'Executive final approval was granted.' },
-      { id: 'vo_n1_14', level: 'N1', tag: 'Legal', kanji: '免責', reading: 'めんせき', meaning: 'Exemption from liability', example: '免責事項をご確認ください。', exampleEn: 'Please review the disclaimer / exemptions.' },
-      { id: 'vo_n1_15', level: 'N1', tag: 'Finance', kanji: '相殺', reading: 'そうさい', meaning: 'Offset / Counterbalance', example: 'コスト増を売上で相殺する。', exampleEn: 'Offset cost increases with sales.' },
-      { id: 'vo_n1_16', level: 'N1', tag: 'Strategy', kanji: '刷新', reading: 'さっしん', meaning: 'Renewal / Overhaul', example: 'ブランドイメージを刷新する。', exampleEn: 'Overhaul the brand image.' },
-      { id: 'vo_n1_17', level: 'N1', tag: 'Operations', kanji: '滞りなく', reading: 'とどこおりなく', meaning: 'Smoothly / Without hitch', example: 'イベントは滞りなく終了しました。', exampleEn: 'The event concluded smoothly.' },
-      { id: 'vo_n1_18', level: 'N1', tag: 'Formal', kanji: 'お含みおき', reading: 'おふくみおき', meaning: 'Keeping in mind (polite)', example: 'あらかじめお含みおきください。', exampleEn: 'Please keep this in mind in advance.' },
-      { id: 'vo_n1_19', level: 'N1', tag: 'HR', kanji: '更迭', reading: 'こうてつ', meaning: 'Shuffling / Replacement (executive)', example: '担当役員の更迭を発表した。', exampleEn: 'Announced the replacement of the officer in charge.' },
-      { id: 'vo_n1_20', level: 'N1', tag: 'Risk', kanji: '払拭', reading: 'ふっしょく', meaning: 'Wiping out / Dispelling (doubts)', example: '顧客の不安を払拭する。', exampleEn: 'Dispel customer concerns.' },
     ];
 
-    /* =========================================================================
-     * 2. STATE & LOCAL STORAGE
-     * ========================================================================= */
-    const STORAGE_KEY = 'bjt_trainer_v3_stats';
+    const GRAMMAR_ITEMS = [
+      { id: 'g1', level: 'N3', bjtBand: 'J4–J3', pattern: '～ていただく', meaning: 'To politely ask someone to do something / receive a favor', structure: 'V-て + いただく', exampleJp: '資料を確認していただけますでしょうか。', exampleEn: 'Could you please review the document?' },
+      { id: 'g2', level: 'N3', bjtBand: 'J4–J3', pattern: '～ようにする', meaning: 'To make an effort to / ensure that', structure: 'V-dict / V-ない + ようにする', exampleJp: '毎日17時までに日報を提出するようにしています。', exampleEn: 'I make sure to submit my daily report by 5:00 PM.' },
+      { id: 'g5', level: 'N2', bjtBand: 'J3–J2', pattern: '～に際して（さいして）', meaning: 'On the occasion of / when embarking on', structure: 'N+の / V-dict + に際して', exampleJp: '新契約の締結に際し、詳細を再確認いたします。', exampleEn: 'On the occasion of signing the new contract, we will reconfirm.' },
+      { id: 'g9', level: 'N1', bjtBand: 'J2–J1+', pattern: '～を踏まえて（ふまえて）', meaning: 'Based on / taking into account', structure: 'N + を踏まえて', exampleJp: '先方の要望を踏まえて、見積書を修正しました。', exampleEn: 'Taking the client’s requests into account, I revised the quotation.' },
+    ];
 
+    const QUESTIONS = [
+      {
+        id: 'v1', category: 'vocab', passage: null,
+        question: '来月の新製品発表会に（　　）、会場の手配を急ぐ必要がある。',
+        hint: 'Which grammar pattern means "in preparation for / ahead of"?',
+        options: ['際して', '対して', '先立って', '従って'],
+        answerIndex: 2,
+        explanationEn: '「～に先立って」 means "prior to / in advance of".',
+        explanationJp: '「～に先立って」は「ある出来事の前に・準備として」という意味を表します。',
+      },
+      {
+        id: 'e1', category: 'expression', passage: null,
+        question: '取引先の部長に資料の確認を依頼するメールの表現として、最も適切なものはどれか。',
+        hint: 'Ask the client to look using ご覧いただく.',
+        options: ['添付の資料を見ていただければ幸いです。', '添付の資料をご拝見いただければ幸いです。', '添付の資料をご覧いただければ幸いです。', '添付の資料をご確認させれば幸いです。'],
+        answerIndex: 2,
+        explanationEn: '「ご覧いただければ幸いです」 politely asks the client to review the document.',
+        explanationJp: '相手に見てもらう場合は尊敬語の「ご覧になる」を用います。',
+      },
+      {
+        id: 'r1', category: 'reading',
+        passage: '件名：来週の定例会議の日程変更について\n\n・変更前：10月14日（火）14:00～15:00（第2会議室）\n・変更後：10月16日（木）10:00～11:00（第1会議室）',
+        question: 'このメールの内容と合っているものはどれか。',
+        hint: 'Check the date, time, and room.',
+        options: ['同じ会議室で曜日だけ変更になった。', '変更後の会議は10月16日の午前10時から第1会議室で行われる。', '会議は中止になった。', '10月14日に第1会議室で行われる。'],
+        answerIndex: 1,
+        explanationEn: 'The rescheduled meeting is on Oct 16 from 10:00–11:00 in Conference Room 1.',
+        explanationJp: '変更後は「10月16日（木）10:00～11:00（第1会議室）」です。',
+      },
+    ];
+
+    const STORAGE_KEY = 'bjt_trainer_v3_stats';
     let stats = loadStats();
     let showFurigana = true;
-
-    let grammarFilter = { level: 'ALL', status: 'ALL' };
-    let libraryPool = 'kanji'; // 'kanji' | 'vocab'
+    let grammarSubView = 'patterns';
+    let libraryPool = 'kanji';
     let librarySearch = '';
     let kanjiFilterLevel = 'ALL';
     let kanjiSubView = 'grid';
     let flashcardIndex = 0;
 
-    // Obenkyo Multi-Response Test Config & State
-    let obConfig = {
-      pool: 'mixed',
-      format: 'multi', // 'multi' | 'mc4' | 'mc6'
-      direction: 'jp_to_en', // 'jp_to_en' | 'jp_to_read' | 'en_to_jp' | 'mixed'
-    };
-    let obSession = {
-      questions: [],
-      index: 0,
-      selectedIndices: [],
-      answered: false,
-      correctCount: 0,
-      mistakes: [],
-    };
-
-    let currentSession = {
-      mode: null,
-      returnTab: 'dashboard',
-      questions: [],
-      index: 0,
-      answers: {},
-      timerInterval: null,
-      secondsLeft: 1800,
-    };
-
+    let obConfig = { pool: 'mixed', format: 'multi', direction: 'jp_to_en' };
+    let obSession = { questions: [], index: 0, selectedIndices: [], answered: false, correctCount: 0, mistakes: [] };
+    let currentSession = { mode: null, returnTab: 'dashboard', questions: [], index: 0, answers: {}, timerInterval: null, secondsLeft: 1800 };
     let lastMissedQuestions = [];
-
-    const QUESTIONS = [
-      // --- VOCABULARY & GRAMMAR (語彙・文法問題) ---
-      {
-        id: 'v1', category: 'vocab', passage: null,
-        question: '<ruby>来月<rt>らいげつ</rt></ruby>の<ruby>新製品<rt>しんせいひん</rt></ruby><ruby>発表会<rt>はっぴょうかい</rt></ruby>に（　　）、<ruby>会場<rt>かいじょう</rt></ruby>の<ruby>手配<rt>てはい</rt></ruby>を<ruby>急<rt>いそ</rt></ruby>ぐ<ruby>必要<rt>ひつよう</rt></ruby>がある。',
-        hint: 'Which grammar pattern means "in preparation for / ahead of (an event)"?',
-        options: ['際して（さいして）', '対して（たいして）', '先立って（さきだって）', '従って（したがって）'],
-        answerIndex: 2,
-        explanationEn: '「～に先立って」 means "prior to / in advance of" an important event.',
-        explanationJp: '「～に先立って」は「ある出来事の前に・準備として」という意味を表します。',
-      },
-      {
-        id: 'v2', category: 'vocab', passage: null,
-        question: '<ruby>契約<rt>けいやく</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>の<ruby>変更<rt>へんこう</rt></ruby>については、<ruby>双方<rt>そうほう</rt></ruby>の<ruby>合意<rt>ごうい</rt></ruby>を（　　）<ruby>上<rt>うえ</rt></ruby>で<ruby>書面<rt>しょめん</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>すことになっている。',
-        hint: 'Collocation meaning "to obtain agreement / consent".',
-        options: ['得た（えた）', '取った（とった）', '握った（にぎった）', '組んだ（くんだ）'],
-        answerIndex: 0,
-        explanationEn: 'In formal Japanese business contexts, the standard collocation is 「合意を得る」 (to obtain mutual agreement).',
-        explanationJp: 'ビジネス文書では「合意を得る」「承認を得る」のように動詞「得る」を使います。',
-      },
-      {
-        id: 'v3', category: 'vocab', passage: null,
-        question: '<ruby>今回<rt>こんかい</rt></ruby>のシステム<ruby>障害<rt>しょうがい</rt></ruby>により、<ruby>多額<rt>たがく</rt></ruby>の<ruby>損失<rt>そんしつ</rt></ruby>を（　　）こととなった。',
-        hint: 'Verb that collocates with 損失 (loss) when a company incurs a loss.',
-        options: ['被る（こうむる）', '与える（あたえる）', '果たす（はたす）', '賄う（まかなう）'],
-        answerIndex: 0,
-        explanationEn: '「損失を被る」 (to suffer/incur a loss) is a high-frequency BJT collocation.',
-        explanationJp: '「損失・損害・被害を被る（こうむる）」は重要なビジネス慣用表現です。',
-      },
-      {
-        id: 'v4', category: 'vocab', passage: null,
-        question: '<ruby>予算<rt>よさん</rt></ruby>を<ruby>大幅<rt>おおはば</rt></ruby>に<ruby>見直<rt>みなお</rt></ruby>さない（　　）、このプロジェクトの<ruby>継続<rt>けいぞく</rt></ruby>は<ruby>困難<rt>こんなん</rt></ruby>だ。',
-        hint: 'Grammar meaning "unless we do X, Y will be difficult".',
-        options: ['かぎり', 'あまり', 'うえで', 'ばかりに'],
-        answerIndex: 0,
-        explanationEn: '「～ないかぎり」 means "unless ~".',
-        explanationJp: '「～ないかぎり」は条件を表し、「見直さなければ継続は難しい」という意味になります。',
-      },
-      {
-        id: 'v5', category: 'vocab', passage: null,
-        question: '<ruby>原材料費<rt>げんざいりょうひ</rt></ruby>の<ruby>高騰<rt>こうとう</rt></ruby>を<ruby>背景<rt>はいけい</rt></ruby>に、<ruby>来期<rt>らいき</rt></ruby>から<ruby>一部<rt>いちぶ</rt></ruby><ruby>製品<rt>せいひん</rt></ruby>の<ruby>価格<rt>かかく</rt></ruby>を<ruby>改定<rt>かいてい</rt></ruby>する（　　）となりました。',
-        hint: 'Formal phrase meaning "it has been decided / we have come to the point of".',
-        options: ['運び（はこび）', '限り（かぎり）', '次第（しだい）', '最中（さいちゅう）'],
-        answerIndex: 0,
-        explanationEn: '「～する運びとなりました」 is a polite business expression announcing that plans have progressed to implementation.',
-        explanationJp: '「～する運びとなる」は、調整を経て「～することが決まった」という丁寧な表現です。',
-      },
-      {
-        id: 'v6', category: 'vocab', passage: null,
-        question: '<ruby>当面<rt>とうめん</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>、オンライン<ruby>会議<rt>かいぎ</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby>に<ruby>業務<rt>ぎょうむ</rt></ruby>を（　　）<ruby>方針<rt>ほうしん</rt></ruby>である。',
-        hint: 'Verb meaning "to carry out / operate / push forward (business operations)".',
-        options: ['進める（すすめる）', '収める（おさめる）', '済ませる（すませる）', '整える（ととのえる）'],
-        answerIndex: 0,
-        explanationEn: '「業務を進める」 means "to proceed with / conduct business operations".',
-        explanationJp: '「業務を進める」は、仕事やプロジェクトを進行させるという意味です。',
-      },
-      // --- EXPRESSION READING / KEIGO (表現読解問題) ---
-      {
-        id: 'e1', category: 'expression', passage: null,
-        question: '<ruby>取引先<rt>とりひきさき</rt></ruby>の<ruby>部長<rt>ぶちょう</rt></ruby>に<ruby>資料<rt>しりょう</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>を<ruby>依頼<rt>いらい</rt></ruby>するメールの<ruby>表現<rt>ひょうげん</rt></ruby>として、<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>なものはどれか。',
-        hint: 'Ask the client to look using ご覧いただく (not 拝見).',
-        options: ['添付の資料を見ていただければ幸いです。', '添付の資料をご拝見いただければ幸いです。', '添付の資料をご覧いただければ幸いです。', '添付の資料をご確認させれば幸いです。'],
-        answerIndex: 2,
-        explanationEn: '「ご覧いただければ幸いです」 politely asks the client to review the attached document.',
-        explanationJp: '相手に見てもらう場合は尊敬語の「ご覧になる」を用いた「ご覧いただければ幸いです」が正解です。',
-      },
-      {
-        id: 'e2', category: 'expression', passage: null,
-        question: '<ruby>電話<rt>でんわ</rt></ruby>で「<ruby>佐藤<rt>さとう</rt></ruby>さん、いらっしゃいますか」と<ruby>聞<rt>き</rt></ruby>かれた。<ruby>佐藤<rt>さとう</rt></ruby>は<ruby>自社<rt>じしゃ</rt></ruby>の<ruby>課長<rt>かちょう</rt></ruby>で、<ruby>今<rt>いま</rt></ruby><ruby>席<rt>せき</rt></ruby>を外している。<ruby>適切<rt>てきせつ</rt></ruby>な<ruby>返答<rt>へんとう</rt></ruby>はどれか。',
-        hint: 'Drop internal titles when speaking to an external caller (uchi-soto rule).',
-        options: ['あいにく、佐藤課長はただいま席を外しております。', 'あいにく、佐藤はただいま席を外しております。', 'あいにく、佐藤はただいま席を外していらっしゃいます。', 'あいにく、佐藤様はただいま外出されています。'],
-        answerIndex: 1,
-        explanationEn: 'Drop internal titles (課長) and honorifics for your own colleagues when speaking to outsiders.',
-        explanationJp: '社外の人には自社の人間を呼び捨てにし、「席を外しております」と謙譲・丁寧語で返します。',
-      },
-      {
-        id: 'e3', category: 'expression', passage: null,
-        question: '<ruby>社内<rt>しゃない</rt></ruby><ruby>会議<rt>かいぎ</rt></ruby>で<ruby>自分<rt>じぶん</rt></ruby>の<ruby>提案<rt>ていあん</rt></ruby>が<ruby>却下<rt>きゃっか</rt></ruby>されそうになったとき、<ruby>角<rt>かど</rt></ruby>が<ruby>立<rt>た</rt></ruby>たない<ruby>反対<rt>はんたい</rt></ruby>・<ruby>補足<rt>ほそく</rt></ruby>の<ruby>表現<rt>ひょうげん</rt></ruby>はどれか。',
-        hint: 'Choose the most diplomatic phrase using cushion words.',
-        options: ['そのご意見は間違っていると思います。', 'おっしゃる通りですが、それは絶対に無理です。', 'お言葉ですが、別の視点からも検討する余地があるかと存じます。', '確かにそうかもしれませんが、私の案にしてください。'],
-        answerIndex: 2,
-        explanationEn: '「お言葉ですが、～かと存じます」 is a polite way to express a differing viewpoint respectfully.',
-        explanationJp: 'クッション言葉「お言葉ですが」を使い、柔らかく提案するのがビジネスでは適切です。',
-      },
-      {
-        id: 'e4', category: 'expression', passage: null,
-        question: '<ruby>取引先<rt>とりひきさき</rt></ruby>から<ruby>見積書<rt>みつもりしょ</rt></ruby>の<ruby>提出<rt>ていしゅつ</rt></ruby>を<ruby>頼<rt>たの</rt></ruby>まれ、<ruby>明日<rt>あした</rt></ruby><ruby>中<rt>じゅう</rt></ruby>に<ruby>送<rt>おく</rt></ruby>ると<ruby>伝<rt>つた</rt></ruby>える<ruby>表現<rt>ひょうげん</rt></ruby>として<ruby>適切<rt>てきせつ</rt></ruby>なものはどれか。',
-        hint: 'Use 承知しました + humble 送付いたします.',
-        options: ['わかりました。明日までに送らせてあげます。', '承知いたしました。明日中にご送付いたします。', '了解しました。明日中に送られます。', 'ご苦労様です。明日中に送ってまいります。'],
-        answerIndex: 1,
-        explanationEn: '「承知いたしました。明日中にご送付いたします」 is the proper respectful acknowledgment and promise to send.',
-        explanationJp: '取引先への返答は「承知いたしました」「ご送付いたします」を使います。',
-      },
-      {
-        id: 'e5', category: 'expression', passage: null,
-        question: 'メールの<ruby>文末<rt>ぶんまつ</rt></ruby>で、<ruby>相手<rt>あいて</rt></ruby>に<ruby>返信<rt>へんしん</rt></ruby>を<ruby>急<rt>いそ</rt></ruby>がない<ruby>場合<rt>ばあい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う<ruby>配慮<rt>はいりょ</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>はどれか。',
-        hint: 'Look for the phrase meaning "when you have a spare moment".',
-        options: ['至急ご返信のほどお願いいたします。', 'お手すきの際にでもご返信いただけますと幸いです。', 'お構いなく、すぐに返事をください。', 'ご多忙のところ、今すぐご確認ください。'],
-        answerIndex: 1,
-        explanationEn: '「お手すきの際に」 means "when you have a free moment".',
-        explanationJp: '急ぎではないときは「お手すきの際に」と添えることで気遣いを示せます。',
-      },
-      {
-        id: 'e6', category: 'expression', passage: null,
-        question: '<ruby>上司<rt>じょうし</rt></ruby>の<ruby>山田<rt>やまだ</rt></ruby><ruby>部長<rt>ぶちょう</rt></ruby>が「<ruby>今日<rt>きょう</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby>、<ruby>資料<rt>しりょう</rt></ruby>ありがとう。<ruby>助<rt>たす</rt></ruby>かったよ」と<ruby>言<rt>い</rt></ruby>ってくれた。<ruby>返答<rt>へんとう</rt></ruby>として<ruby>適切<rt>てきせつ</rt></ruby>なものはどれか。',
-        hint: 'Avoid saying どういたしまして to superiors.',
-        options: ['どういたしまして。いつでも言ってください。', 'いえいえ、とんでもないです。また何かございましたらお申し付けください。', 'はい、私も頑張りましたから当然です。', 'ご苦労様でした。'],
-        answerIndex: 1,
-        explanationEn: '「とんでもないです」 combined with 「お申し付けください」 is respectful etiquette toward a boss.',
-        explanationJp: '目上の人からの感謝には「とんでもないです」「お申し付けください」と返すのがマナーです。',
-      },
-      // --- GENERAL READING (総合読解問題) ---
-      {
-        id: 'r1', category: 'reading',
-        passage: `件名：来週の定例会議の日程変更について\n\n営業部 各位\n\nお疲れ様です。企画部の高橋です。\n来週火曜日（10月14日）14:00より予定しておりました定例会議ですが、\n部長の急な出張のため、以下の通り日程を変更させていただきます。\n\n・変更前：10月14日（火）14:00～15:00（第2会議室）\n・変更後：10月16日（木）10:00～11:00（第1会議室）\n\nご都合の悪い方は、10月10日（金）正午までに高橋までご連絡ください。`,
-        question: 'このメールの<ruby>内容<rt>ないよう</rt></ruby>と<ruby>合<rt>あ</rt></ruby>っているものはどれか。',
-        hint: 'Check date, time, room, and deadline carefully.',
-        options: ['会議は同じ会議室で、曜日だけ変更になった。', '都合が悪い人は10月14日までに連絡する必要がある。', '変更後の会議は10月16日の午前10時から第1会議室で行われる。', '高橋部長の出張により、今月の定例会議は中止になった。'],
-        answerIndex: 2,
-        explanationEn: 'The rescheduled meeting is on Oct 16 from 10:00–11:00 in Conference Room 1.',
-        explanationJp: '変更後は「10月16日（木）10:00～11:00（第1会議室）」です。',
-      },
-      {
-        id: 'r2', category: 'reading',
-        passage: `【社内通知】空調設備点検に伴う停電のお知らせ\n\n総務部よりお知らせいたします。\n日時：11月8日（土）9:00～17:00\n※前日（11月7日）の退社時には、必ずパソコンの電源を切り、プラグをコンセントから抜いてください。\nなお、停電中はエレベーターおよび入館カードリーダーも使用できませんのでご注意ください。`,
-        question: '<ruby>社員<rt>しゃいん</rt></ruby>が11<ruby>月<rt>がつ</rt></ruby>7<ruby>日<rt>にち</rt></ruby>（<ruby>金<rt>きん</rt></ruby>）にすべきことは<ruby>何<rt>なに</rt></ruby>か。',
-        hint: 'Look at ※前日（11月7日）の退社時には...',
-        options: ['午前9時に出社してエレベーターを点検する。', '退社時にパソコンの電源を切り、プラグを抜いておく。', '総務部に入館カードを返却する。', '土曜日の作業終了時刻を各部署に確認する。'],
-        answerIndex: 1,
-        explanationEn: 'Employees must turn off their PCs and unplug them when leaving on Nov 7.',
-        explanationJp: '「前日の退社時には、必ずパソコンの電源を切り、プラグをコンセントから抜いてください」とあります。',
-      },
-      {
-        id: 'r3', category: 'reading',
-        passage: `件名：お見積書の送付と納期について\n\n先日ご依頼いただきました「業務用プリンタ20台」のお見積書を添付いたします。\n在庫状況を確認しましたところ、現在12台のみ即時出荷が可能で、残り8台につきましては来月末の入荷予定となっております。\n全量一括での納品をご希望の場合は来月末までお待ちいただく形となりますが、分割納品（先に12台、残りは入荷次第）も可能です。`,
-        question: '<ruby>在庫<rt>ざいこ</rt></ruby>および<ruby>納品<rt>のうひん</rt></ruby>について<ruby>正<rt>ただ</rt></ruby>しいものはどれか。',
-        hint: 'Compare ordered quantity (20) with stock (12).',
-        options: ['20台すべてを今週中に出荷することができる。', '残りの8台は今月末に入荷する予定である。', '先に12台を納品し、残り8台を入荷後に納品することも可能である。', '分割納品はできないため、全量一括で待つ必要がある。'],
-        answerIndex: 2,
-        explanationEn: 'Split delivery (12 now, 8 upon restock next month) is explicitly offered.',
-        explanationJp: '「分割納品（先に12台、残りは入荷次第）も可能です」と記載されています。',
-      },
-      {
-        id: 'r4', category: 'reading',
-        passage: `【出張旅費精算ルール変更のご案内】\n1. 提出期限：帰着日から5営業日以内（旧：月末締め）\n2. 提出方法：経費精算システムへのアップロード（旧：紙の領収書を直接提出）\n3. 注意点：3万円以上の宿泊費・交通費には、事前申請書番号の入力が必須です。\n紙での提出は来月以降一切受け付けませんので、ご注意ください。`,
-        question: '<ruby>来月<rt>らいげつ</rt></ruby>からの<ruby>精算<rt>せいさん</rt></ruby>ルールについて<ruby>正<rt>ただ</rt></ruby>しいものはどれか。',
-        hint: 'Check all three numbered rules.',
-        options: ['月末までに紙の領収書を経理部に直接提出する。', '帰着日から5営業日以内にシステムで提出する必要がある。', '金額に関わらず、すべての経費に事前申請書番号が必要である。', '急ぎの場合は紙での提出も引き続き認められる。'],
-        answerIndex: 1,
-        explanationEn: 'Expenses must be uploaded to the system within 5 business days of returning.',
-        explanationJp: '提出期限は「帰着日から5営業日以内」、方法はシステムのみです。',
-      },
-      {
-        id: 'r5', category: 'reading',
-        passage: `件名：新入社員研修アンケートご協力のお願い\n対象は今年度入社の新入社員および指導担当の先輩社員です。\n回答所要時間は約5分です。匿名での回答となりますので、率直なご意見をお聞かせください。\n回答期限：4月30日（水）17:00`,
-        question: 'このアンケートの<ruby>特徴<rt>とくちょう</rt></ruby>として<ruby>合<rt>あ</rt></ruby>っているものはどれか。',
-        hint: 'Check 対象 and 匿名.',
-        options: ['回答者には名前を必ず書いてもらう。', '新入社員だけでなく、指導担当の先輩社員も対象である。', '回答には約30分かかる。', '提出期限は5月末までである。'],
-        answerIndex: 1,
-        explanationEn: 'Both new hires and their senior mentors are targeted. It is anonymous and takes 5 minutes.',
-        explanationJp: '対象は新入社員と指導担当の先輩社員です。',
-      },
-      {
-        id: 'r6', category: 'reading',
-        passage: `【プレスリリース抜粋】\n当社は本日、中小企業向けのクラウド型勤怠管理サービス「TimeEase」の新バージョンを発表いたしました。\n従来版からの主な変更点として、テレワーク勤務者の打刻機能強化と、給与計算ソフトとの自動連携機能を追加いたしました。\nなお、現在ご契約中のお客様は、追加料金なしで新バージョンをご利用いただけます。`,
-        question: '<ruby>現在<rt>げんざい</rt></ruby>「TimeEase」を<ruby>契約<rt>けいやく</rt></ruby>している<ruby>顧客<rt>こきゃく</rt></ruby>について<ruby>正<rt>ただ</rt></ruby>しいものはどれか。',
-        hint: 'Check the last sentence.',
-        options: ['新バージョンを使うには別契約と追加料金が必要である。', '給与計算ソフトとの連携機能は中小企業では使えない。', '追加料金なしで新バージョンを利用できる。', 'テレワーク勤務者の打刻機能が削除された。'],
-        answerIndex: 2,
-        explanationEn: 'Existing customers can use the new version at no additional cost.',
-        explanationJp: '「追加料金なしで新バージョンをご利用いただけます」とあります。',
-      },
-    ];
-
-    /* 12 Essential Business Grammar Points (4 N3, 4 N2, 4 N1) */
-    const GRAMMAR_ITEMS = [
-      // N3 (J4-J3 Foundation)
-      {
-        id: 'g1', level: 'N3', bjtBand: 'J4–J3',
-        pattern: '～ていただく',
-        meaning: 'To politely ask someone to do something / receive a favor',
-        structure: 'V-て + いただく',
-        exampleJp: '<ruby>資料<rt>しりょう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>していただけますでしょうか。',
-        exampleEn: 'Could you please review the document?',
-      },
-      {
-        id: 'g2', level: 'N3', bjtBand: 'J4–J3',
-        pattern: '～ようにする',
-        meaning: 'To make an effort to / ensure that (habit or policy)',
-        structure: 'V-dict / V-ない + ようにする',
-        exampleJp: '<ruby>毎日<rt>まいにち</rt></ruby>17<ruby>時<rt>じ</rt></ruby>までに<ruby>日報<rt>にっぽう</rt></ruby>を<ruby>提出<rt>ていしゅつ</rt></ruby>するようにしています。',
-        exampleEn: 'I make sure to submit my daily report by 5:00 PM every day.',
-      },
-      {
-        id: 'g3', level: 'N3', bjtBand: 'J4–J3',
-        pattern: '～のおかげで',
-        meaning: 'Thanks to ~ (positive outcome)',
-        structure: 'Noun + の / V-plain + おかげで',
-        exampleJp: '<ruby>皆様<rt>みなさま</rt></ruby>のご<ruby>協力<rt>きょうりょく</rt></ruby>のおかげで、<ruby>無事<rt>ぶじ</rt></ruby>に<ruby>完了<rt>かんりょう</rt></ruby>しました。',
-        exampleEn: 'Thanks to everyone’s cooperation, it was completed smoothly.',
-      },
-      {
-        id: 'g4', level: 'N3', bjtBand: 'J4–J3',
-        pattern: '～について',
-        meaning: 'Regarding / concerning / about',
-        structure: 'Noun + について',
-        exampleJp: '<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>出張<rt>しゅっちょう</rt></ruby>スケジュールについて<ruby>相談<rt>そうだん</rt></ruby>したいです。',
-        exampleEn: 'I would like to discuss next week’s business trip schedule.',
-      },
-      // N2 (J3-J2 Core Business)
-      {
-        id: 'g5', level: 'N2', bjtBand: 'J3–J2',
-        pattern: '～に際して（さいして）',
-        meaning: 'On the occasion of / when embarking on',
-        structure: 'Noun + の / V-dict + に際して',
-        exampleJp: '<ruby>新契約<rt>しんけいやく</rt></ruby>の<ruby>締結<rt>ていけつ</rt></ruby>に<ruby>際<rt>さい</rt></ruby>し、<ruby>詳細<rt>しょうさい</rt></ruby>を<ruby>再確認<rt>さいかくにん</rt></ruby>いたします。',
-        exampleEn: 'On the occasion of signing the new contract, we will reconfirm the details.',
-      },
-      {
-        id: 'g6', level: 'N2', bjtBand: 'J3–J2',
-        pattern: '～に伴い（ともない）',
-        meaning: 'Along with / accompanying / as a result of',
-        structure: 'Noun + に伴い / V-dict + に伴い',
-        exampleJp: '<ruby>組織<rt>そしき</rt></ruby><ruby>変更<rt>へんこう</rt></ruby>に<ruby>伴<rt>ともな</rt></ruby>い、<ruby>担当<rt>たんとう</rt></ruby><ruby>窓口<rt>まどぐち</rt></ruby>が変わります。',
-        exampleEn: 'Along with the organizational restructuring, the contact desk will change.',
-      },
-      {
-        id: 'g7', level: 'N2', bjtBand: 'J3–J2',
-        pattern: '～次第（しだい）',
-        meaning: 'As soon as (formal notification)',
-        structure: 'V-stem + 次第',
-        exampleJp: '<ruby>日程<rt>にってい</rt></ruby>が<ruby>決<rt>き</rt></ruby>まり<ruby>次第<rt>しだい</rt></ruby>、ご<ruby>連絡<rt>れんらく</rt></ruby>いたします。',
-        exampleEn: 'I will contact you as soon as the schedule is decided.',
-      },
-      {
-        id: 'g8', level: 'N2', bjtBand: 'J3–J2',
-        pattern: '～を込めて（こめて）',
-        meaning: 'Filled with (gratitude, sincerity)',
-        structure: 'Noun + を込めて',
-        exampleJp: '<ruby>感謝<rt>かんしゃ</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちを<ruby>込<rt>こ</rt></ruby>めて、お<ruby>礼<rt>れい</rt></ruby><ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます。',
-        exampleEn: 'With heartfelt gratitude, I express my sincere thanks.',
-      },
-      // N1 (J2-J1+ Formal / Written Business)
-      {
-        id: 'g9', level: 'N1', bjtBand: 'J2–J1+',
-        pattern: '～を踏まえて（ふまえて）',
-        meaning: 'Based on / taking into account',
-        structure: 'Noun + を踏まえて',
-        exampleJp: '<ruby>先方<rt>せんぽう</rt></ruby>の<ruby>要望<rt>ようぼう</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>まえて、<ruby>見積書<rt>みつもりしょ</rt></ruby>を<ruby>修正<rt>しゅうせい</rt></ruby>しました。',
-        exampleEn: 'Taking the client’s requests into account, I revised the quotation.',
-      },
-      {
-        id: 'g10', level: 'N1', bjtBand: 'J2–J1+',
-        pattern: '～に先立って（さきだって）',
-        meaning: 'Prior to / ahead of (an important event)',
-        structure: 'Noun / V-dict + に先立って',
-        exampleJp: '<ruby>サービス<rt>さーびす</rt></ruby><ruby>開始<rt>かいし</rt></ruby>に<ruby>先立<rt>さきだ</rt></ruby>って、<ruby>説明会<rt>せつめいかい</rt></ruby>を<ruby>開催<rt>かいさい</rt></ruby>します。',
-        exampleEn: 'Prior to launching the service, we will hold a briefing session.',
-      },
-      {
-        id: 'g11', level: 'N1', bjtBand: 'J2–J1+',
-        pattern: '～余儀なくされる（よぎなくされる）',
-        meaning: 'To be forced to / compelled to',
-        structure: 'Noun + を余儀なくされる',
-        exampleJp: '<ruby>悪天候<rt>あくてんこう</rt></ruby>により、<ruby>イベント<rt>いべんと</rt></ruby>の<ruby>延期<rt>えんき</rt></ruby>を<ruby>余儀<rt>よぎ</rt></ruby>なくされました。',
-        exampleEn: 'Due to bad weather, we were forced to postpone the event.',
-      },
-      {
-        id: 'g12', level: 'N1', bjtBand: 'J2–J1+',
-        pattern: '～運びとなる（はこびとなる）',
-        meaning: 'It has been arranged / decided that (formal)',
-        structure: 'V-dict + 運びとなる',
-        exampleJp: 'このたび、<ruby>新支店<rt>しんしてん</rt></ruby>を<ruby>開設<rt>かいせつ</rt></ruby>する<ruby>運<rt>はこ</rt></ruby>びとなりました。',
-        exampleEn: 'It has now been decided that we will open a new branch office.',
-      },
-    ];
 
     function loadStats() {
       try {
@@ -1402,33 +978,19 @@
             streak: parsed.streak || 0,
             bookmarks: parsed.bookmarks || [],
             masteredGrammar: parsed.masteredGrammar || [],
-            masteredKanji: parsed.masteredKanji || [],
-            itemStatus: parsed.itemStatus || {}, // { id: 'green' | 'amber' | 'red' }
-            excludedItems: parsed.excludedItems || [], // ids unchecked from custom tests
+            itemStatus: parsed.itemStatus || {},
+            excludedItems: parsed.excludedItems || [],
           };
         }
-      } catch (e) {
-        console.warn('localStorage unavailable', e);
-      }
-      return {
-        answered: 0, correct: 0, streak: 0, bookmarks: [],
-        masteredGrammar: [], masteredKanji: [],
-        itemStatus: {}, excludedItems: [],
-      };
+      } catch (e) {}
+      return { answered: 0, correct: 0, streak: 0, bookmarks: [], masteredGrammar: [], itemStatus: {}, excludedItems: [] };
     }
 
     function saveStats() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
-      } catch (e) {
-        console.warn('Could not save to localStorage', e);
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch (e) {}
       updateAllUI();
     }
 
-    /* =========================================================================
-     * 3. THEME & FURIGANA TOGGLES
-     * ========================================================================= */
     function initTheme() {
       const saved = localStorage.getItem('bjt_theme');
       if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -1455,24 +1017,16 @@
       document.getElementById('btn-hint').textContent = isHidden ? 'Show Hint' : 'Hide Hint';
     }
 
-    /* =========================================================================
-     * 4. NAVIGATION & TAB SYSTEM
-     * ========================================================================= */
     function navigateTab(tabName) {
       stopTimer();
-      const views = ['dashboard', 'grammar', 'kanji', 'obenkyo', 'progression', 'quiz', 'results'];
-      views.forEach((v) => document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tabName));
-
+      ['dashboard', 'grammar', 'kanji', 'obenkyo', 'progression', 'quiz', 'results'].forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tabName);
+      });
       document.querySelectorAll('.nav-tab').forEach((btn) => {
         const active = btn.dataset.tab === tabName;
-        btn.classList.toggle('border-indigo-600', active);
-        btn.classList.toggle('text-indigo-600', active);
-        btn.classList.toggle('dark:text-indigo-400', active);
-        btn.classList.toggle('border-transparent', !active);
-        btn.classList.toggle('text-slate-500', !active);
-        btn.classList.toggle('dark:text-slate-400', !active);
+        btn.className = 'nav-tab px-3.5 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 transition ' +
+          (active ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200');
       });
-
       if (tabName === 'grammar') renderGrammarView();
       if (tabName === 'kanji') renderKanjiView();
       if (tabName === 'obenkyo') renderObSetupUI();
@@ -1480,9 +1034,25 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function setGrammarSubView(view) {
+      grammarSubView = view;
+      renderGrammarView();
+    }
+
     function renderGrammarView() {
+      const isCheat = grammarSubView === 'cheatsheet';
+      const btnPat = document.getElementById('gview-patterns');
+      const btnCheat = document.getElementById('gview-cheatsheet');
+      if (btnPat && btnCheat) {
+        btnPat.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ' + (!isCheat ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400');
+        btnCheat.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ' + (isCheat ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400');
+      }
       const container = document.getElementById('grammar-list');
-      if (!container) return;
+      const cheatEl = document.getElementById('grammar-cheatsheet');
+      if (container) container.classList.toggle('hidden', isCheat);
+      if (cheatEl) cheatEl.classList.toggle('hidden', !isCheat);
+      if (isCheat || !container) return;
+
       container.innerHTML = GRAMMAR_ITEMS.map((g) => {
         const mastered = stats.masteredGrammar.includes(g.id);
         return `
@@ -1519,33 +1089,27 @@
     }
 
     function updateAllUI() {
-      // Dashboard Stats
       document.getElementById('stat-answered').textContent = stats.answered;
       const accuracy = stats.answered > 0 ? Math.round((stats.correct / stats.answered) * 100) : 0;
       document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
       document.getElementById('stat-streak').textContent = stats.streak;
       const totalItems = GRAMMAR_ITEMS.length + KANJI_ITEMS.length + VOCAB_ITEMS.length;
       const greenKV = [...KANJI_ITEMS, ...VOCAB_ITEMS].filter((x) => stats.itemStatus[x.id] === 'green').length;
-      const masteredGK = stats.masteredGrammar.length + greenKV;
-      document.getElementById('stat-mastered').textContent = `${masteredGK} / ${totalItems}`;
+      document.getElementById('stat-mastered').textContent = `${stats.masteredGrammar.length + greenKV} / ${totalItems}`;
       document.getElementById('count-vocab').textContent = `${QUESTIONS.filter((q) => q.category === 'vocab').length} Questions`;
       document.getElementById('count-expression').textContent = `${QUESTIONS.filter((q) => q.category === 'expression').length} Questions`;
       document.getElementById('count-reading').textContent = `${QUESTIONS.filter((q) => q.category === 'reading').length} Questions`;
-
-      // Bookmark badge
       const badge = document.getElementById('bookmark-count-badge');
       badge.textContent = stats.bookmarks.length;
       badge.classList.toggle('hidden', stats.bookmarks.length === 0);
-
-      // Refresh progression bars if visible
-      if (!document.getElementById('view-progression').classList.contains('hidden')) {
-        renderProgressionView();
-      }
+      const gSub = document.getElementById('grammar-subtitle');
+      if (gSub) gSub.textContent = `${GRAMMAR_ITEMS.length} business grammar patterns mapped from JLPT N3 to N1.`;
+      const kTab = document.getElementById('lib-tab-kanji');
+      const vTab = document.getElementById('lib-tab-vocab');
+      if (kTab) kTab.textContent = `Kanji (${KANJI_ITEMS.length})`;
+      if (vTab) vTab.textContent = `Vocabulary (${VOCAB_ITEMS.length})`;
     }
 
-    /* =========================================================================
-     * 6. JLPT VOCAB & KANJI LIBRARY (Obenkyo-Style Browser + Flashcards)
-     * ========================================================================= */
     function getItemDotColor(id) {
       const s = stats.itemStatus[id];
       if (s === 'green') return { cls: 'bg-emerald-500', label: 'Mastered' };
@@ -1554,31 +1118,21 @@
       return { cls: 'bg-slate-300 dark:bg-slate-600', label: 'Untested' };
     }
 
-    function setLibraryPool(pool) {
-      libraryPool = pool;
-      flashcardIndex = 0;
-      document.getElementById('fc-inner').classList.remove('rotate-y-180');
-      renderKanjiView();
-    }
-
-    function setLibrarySearch(val) {
-      librarySearch = (val || '').trim().toLowerCase();
-      flashcardIndex = 0;
-      renderKanjiView();
-    }
+    function setLibraryPool(pool) { libraryPool = pool; flashcardIndex = 0; renderKanjiView(); }
+    function setKanjiLevel(lvl) { kanjiFilterLevel = lvl; flashcardIndex = 0; renderKanjiView(); }
+    function setKanjiSubView(view) { kanjiSubView = view; renderKanjiView(); }
+    function setLibrarySearch(val) { librarySearch = (val || '').trim().toLowerCase(); flashcardIndex = 0; renderKanjiView(); }
+    function flipFlashcard() { document.getElementById('fc-inner').classList.toggle('rotate-y-180'); }
+    function prevFlashcard() { const l = getFilteredKanji(); if (!l.length) return; flashcardIndex = (flashcardIndex - 1 + l.length) % l.length; document.getElementById('fc-inner').classList.remove('rotate-y-180'); renderFlashcard(); }
+    function nextFlashcard() { const l = getFilteredKanji(); if (!l.length) return; flashcardIndex = (flashcardIndex + 1) % l.length; document.getElementById('fc-inner').classList.remove('rotate-y-180'); renderFlashcard(); }
+    function toggleMasteredKanjiCurrent() { const l = getFilteredKanji(); if (!l.length) return; toggleMasteredKanji(l[flashcardIndex].id); }
 
     function getFilteredKanji() {
       const source = libraryPool === 'vocab' ? VOCAB_ITEMS : KANJI_ITEMS;
       return source.filter((item) => {
-        const matchLvl = kanjiFilterLevel === 'ALL' || item.level === kanjiFilterLevel;
-        if (!matchLvl) return false;
+        if (kanjiFilterLevel !== 'ALL' && item.level !== kanjiFilterLevel) return false;
         if (!librarySearch) return true;
-        return (
-          item.kanji.toLowerCase().includes(librarySearch) ||
-          item.reading.toLowerCase().includes(librarySearch) ||
-          item.meaning.toLowerCase().includes(librarySearch) ||
-          (item.tag && item.tag.toLowerCase().includes(librarySearch))
-        );
+        return item.kanji.toLowerCase().includes(librarySearch) || item.reading.toLowerCase().includes(librarySearch) || item.meaning.toLowerCase().includes(librarySearch);
       });
     }
 
@@ -1591,742 +1145,164 @@
     }
 
     function toggleMasteredKanji(id) {
-      if (stats.itemStatus[id] === 'green') {
-        delete stats.itemStatus[id];
-      } else {
-        stats.itemStatus[id] = 'green';
-      }
+      if (stats.itemStatus[id] === 'green') delete stats.itemStatus[id];
+      else stats.itemStatus[id] = 'green';
       saveStats();
       renderKanjiView();
     }
 
     function renderFlashcard() {
       const list = getFilteredKanji();
-      if (list.length === 0) return;
+      if (!list.length) return;
       const k = list[flashcardIndex] || list[0];
       const dot = getItemDotColor(k.id);
-
       document.getElementById('fc-counter').textContent = `Card ${flashcardIndex + 1} of ${list.length}`;
       document.getElementById('fc-front-level').textContent = k.level;
       document.getElementById('fc-front-dot').className = `w-2.5 h-2.5 rounded-full ${dot.cls}`;
-      document.getElementById('fc-front-dot').title = dot.label;
       document.getElementById('fc-back-level').textContent = k.level;
       document.getElementById('fc-front-kanji').textContent = k.kanji;
       document.getElementById('fc-back-reading').textContent = k.reading;
       document.getElementById('fc-back-meaning').textContent = k.meaning;
-      document.getElementById('fc-back-example').textContent = k.example;
-      document.getElementById('fc-back-example-en').textContent = k.exampleEn;
-
-      const mastered = stats.itemStatus[k.id] === 'green';
-      const btn = document.getElementById('fc-btn-master');
-      btn.textContent = mastered ? '✓ Mastered' : 'Mark Mastered';
-      btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold border transition ' +
-        (mastered
-          ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-400 text-emerald-700 dark:text-emerald-300'
-          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400');
+      document.getElementById('fc-back-example').textContent = k.example || '';
+      document.getElementById('fc-back-example-en').textContent = k.exampleEn || '';
     }
 
     function renderKanjiView() {
-      // Pool tabs
       const isKanjiPool = libraryPool === 'kanji';
-      document.getElementById('lib-tab-kanji').className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ' +
-        (isKanjiPool ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400');
-      document.getElementById('lib-tab-vocab').className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ' +
-        (!isKanjiPool ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400');
-
-      // Level pills
+      document.getElementById('lib-tab-kanji').className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ' + (isKanjiPool ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400');
+      document.getElementById('lib-tab-vocab').className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ' + (!isKanjiPool ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400');
       document.querySelectorAll('.k-level-pill').forEach((btn) => {
         const active = btn.dataset.klevel === kanjiFilterLevel;
-        btn.className = 'k-level-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition ' +
-          (active ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700');
+        btn.className = 'k-level-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition ' + (active ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300');
       });
-
-      // Subview switcher
       const isFlash = kanjiSubView === 'flashcards';
-      document.getElementById('kview-flashcards').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition ' + (isFlash ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 dark:text-slate-400');
-      document.getElementById('kview-grid').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition ' + (!isFlash ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 dark:text-slate-400');
-
       document.getElementById('kanji-flashcard-view').classList.toggle('hidden', !isFlash);
       document.getElementById('kanji-grid-view').classList.toggle('hidden', isFlash);
-
-      const list = getFilteredKanji();
-      if (isFlash) {
-        renderFlashcard();
-      } else {
-        const grid = document.getElementById('kanji-grid-view');
-        if (list.length === 0) {
-          grid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-slate-500 dark:text-slate-400">No items match your filter/search.</div>`;
-          return;
-        }
-        grid.innerHTML = list.map((k) => {
-          const dot = getItemDotColor(k.id);
-          const included = !stats.excludedItems.includes(k.id);
-          return `
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5 flex flex-col justify-between">
-              <div class="space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full ${dot.cls}" title="${dot.label}"></span>
-                    <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">${k.level}</span>
-                    ${k.tag ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${k.tag}</span>` : ''}
-                  </div>
-                  <label class="inline-flex items-center gap-1 text-[11px] text-slate-400 cursor-pointer select-none" title="Include in custom tests">
-                    <input type="checkbox" class="accent-indigo-600 rounded" ${included ? 'checked' : ''} onchange="toggleItemExcluded('${k.id}')" />
-                    Test
-                  </label>
-                </div>
-                <div class="flex items-baseline gap-2.5 pt-0.5">
-                  <span class="font-jp text-2xl font-bold text-slate-900 dark:text-white">${k.kanji}</span>
-                  <span class="font-jp text-sm text-indigo-600 dark:text-indigo-400">${k.reading}</span>
-                </div>
-                <p class="text-sm font-medium text-slate-700 dark:text-slate-200">${k.meaning}</p>
+      if (isFlash) { renderFlashcard(); return; }
+      const list = getFilteredKanji().slice(0, 120);
+      document.getElementById('kanji-grid-view').innerHTML = list.map((k) => {
+        const dot = getItemDotColor(k.id);
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full ${dot.cls}"></span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">${k.level}</span>
               </div>
-              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-end justify-between gap-2">
-                <div>
-                  <p class="font-jp text-xs text-slate-600 dark:text-slate-300">${k.example}</p>
-                  <p class="text-[11px] text-slate-400 mt-0.5">${k.exampleEn}</p>
-                </div>
-                <button onclick="toggleMasteredKanji('${k.id}')" class="shrink-0 text-[11px] font-semibold ${stats.itemStatus[k.id] === 'green' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 hover:text-indigo-600'}">
-                  ${stats.itemStatus[k.id] === 'green' ? '✓' : 'Mark'}
-                </button>
-              </div>
+              <button onclick="toggleMasteredKanji('${k.id}')" class="text-[11px] font-semibold ${stats.itemStatus[k.id] === 'green' ? 'text-emerald-600' : 'text-slate-400'}">${stats.itemStatus[k.id] === 'green' ? '✓' : 'Mark'}</button>
             </div>
-          `;
-        }).join('');
-      }
+            <div class="flex items-baseline gap-2">
+              <span class="font-jp text-2xl font-bold text-slate-900 dark:text-white">${k.kanji}</span>
+              <span class="font-jp text-sm text-indigo-600 dark:text-indigo-400">${k.reading}</span>
+            </div>
+            <p class="text-sm font-medium text-slate-700 dark:text-slate-200">${k.meaning}</p>
+          </div>
+        `;
+      }).join('');
     }
 
-    /* =========================================================================
-     * 6B. OBENKYO-STYLE MULTI-RESPONSE TEST ENGINE
-     * ========================================================================= */
-    function setObConfig(key, value) {
-      obConfig[key] = value;
-      renderObSetupUI();
-    }
-
-    function getObSelectedLevels() {
-      return Array.from(document.querySelectorAll('.ob-lvl-cb:checked')).map((cb) => cb.value);
-    }
-
+    function setObConfig(key, value) { obConfig[key] = value; renderObSetupUI(); }
+    function getObSelectedLevels() { return Array.from(document.querySelectorAll('.ob-lvl-cb:checked')).map((cb) => cb.value); }
     function getObCandidatePool() {
       const levels = getObSelectedLevels();
       const filter = document.getElementById('ob-filter-select').value;
-      let base = [];
-      if (obConfig.pool === 'kanji') base = [...KANJI_ITEMS];
-      else if (obConfig.pool === 'vocab') base = [...VOCAB_ITEMS];
-      else base = [...KANJI_ITEMS, ...VOCAB_ITEMS];
-
-      return base.filter((item) => {
-        if (!levels.includes(item.level)) return false;
-        if (stats.excludedItems.includes(item.id)) return false;
-        const st = stats.itemStatus[item.id];
-        if (filter === 'WEAK') return st === 'red' || st === 'amber';
-        if (filter === 'UNTESTED') return !st;
-        return true;
-      });
+      const base = obConfig.pool === 'kanji' ? KANJI_ITEMS : obConfig.pool === 'vocab' ? VOCAB_ITEMS : [...KANJI_ITEMS, ...VOCAB_ITEMS];
+      return base.filter((item) => levels.includes(item.level) && !stats.excludedItems.includes(item.id) && (filter === 'ALL' || (filter === 'WEAK' ? (stats.itemStatus[item.id] === 'red' || stats.itemStatus[item.id] === 'amber') : !stats.itemStatus[item.id])));
     }
-
-    function updateObPoolCount() {
-      const pool = getObCandidatePool();
-      document.getElementById('ob-pool-info').textContent = `Matching items available: ${pool.length}`;
-      document.getElementById('ob-setup-error').classList.add('hidden');
-    }
-
+    function updateObPoolCount() { document.getElementById('ob-pool-info').textContent = `Matching items available: ${getObCandidatePool().length}`; }
     function renderObSetupUI() {
-      document.querySelectorAll('.ob-pool-btn').forEach((b) => {
-        const active = b.dataset.obpool === obConfig.pool;
-        b.className = 'ob-pool-btn py-2.5 px-3 rounded-xl text-xs font-semibold border transition ' +
-          (active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400');
-      });
-      document.querySelectorAll('.ob-format-btn').forEach((b) => {
-        const active = b.dataset.obformat === obConfig.format;
-        b.className = 'ob-format-btn text-left p-3.5 rounded-xl border transition ' +
-          (active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400');
-      });
-      document.querySelectorAll('.ob-dir-btn').forEach((b) => {
-        const active = b.dataset.obdir === obConfig.direction;
-        b.className = 'ob-dir-btn py-2 px-3 rounded-xl text-xs font-semibold border transition ' +
-          (active ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400');
-      });
+      document.querySelectorAll('.ob-pool-btn').forEach((b) => { b.className = 'ob-pool-btn py-2.5 px-3 rounded-xl text-xs font-semibold border transition ' + (b.dataset.obpool === obConfig.pool ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'); });
+      document.querySelectorAll('.ob-format-btn').forEach((b) => { b.className = 'ob-format-btn text-left p-3.5 rounded-xl border transition ' + (b.dataset.obformat === obConfig.format ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'); });
       document.getElementById('ob-direction-wrap').classList.toggle('hidden', obConfig.format === 'multi');
       updateObPoolCount();
     }
-
-    function buildObenkyoQuestions(pool, count) {
-      const allUniverse = obConfig.pool === 'kanji' ? KANJI_ITEMS : obConfig.pool === 'vocab' ? VOCAB_ITEMS : [...KANJI_ITEMS, ...VOCAB_ITEMS];
-      const questions = [];
-
-      if (obConfig.format === 'multi') {
-        const levelsInPool = [...new Set(pool.map((x) => x.level))];
-        for (let i = 0; i < count; i++) {
-          const targetLvl = levelsInPool[i % levelsInPool.length];
-          const matches = shuffleArray(pool.filter((x) => x.level === targetLvl));
-          const nonMatches = shuffleArray(allUniverse.filter((x) => x.level !== targetLvl));
-          const numCorrect = Math.min(matches.length, Math.max(2, Math.floor(Math.random() * 2) + 2)); // 2 or 3
-          const numWrong = Math.min(nonMatches.length, 6 - numCorrect);
-          const chosenCorrect = matches.slice(0, numCorrect);
-          const chosenWrong = nonMatches.slice(0, numWrong);
-          const options = shuffleArray([
-            ...chosenCorrect.map((x) => ({ label: `${x.kanji} (${x.reading})`, sub: x.meaning, isCorrect: true, itemId: x.id, level: x.level })),
-            ...chosenWrong.map((x) => ({ label: `${x.kanji} (${x.reading})`, sub: x.meaning, isCorrect: false, itemId: x.id, level: x.level })),
-          ]);
-          questions.push({
-            type: 'multi',
-            prompt: `Select ALL items that belong to JLPT ${targetLvl}:`,
-            tag: `Multi-Response • Select ALL that apply (${numCorrect} correct)`,
-            options,
-            itemIds: chosenCorrect.map((x) => x.id),
-            correctLabels: chosenCorrect.map((x) => `${x.kanji} (${x.meaning})`),
-          });
-        }
-      } else {
-        const numOpts = obConfig.format === 'mc6' ? 6 : 4;
-        const selected = shuffleArray(pool).slice(0, count);
-        const dirs = ['jp_to_en', 'jp_to_read', 'en_to_jp'];
-
-        selected.forEach((item) => {
-          const dir = obConfig.direction === 'mixed' ? dirs[Math.floor(Math.random() * dirs.length)] : obConfig.direction;
-          const distractors = shuffleArray(allUniverse.filter((x) => x.id !== item.id)).slice(0, numOpts - 1);
-          const raw = shuffleArray([item, ...distractors]);
-
-          let prompt = '';
-          let tag = `${item.level} • Multiple Choice`;
-          let options = [];
-
-          if (dir === 'jp_to_en') {
-            prompt = `What is the meaning of「${item.kanji}」?`;
-            options = raw.map((x) => ({ label: x.meaning, sub: '', isCorrect: x.id === item.id, itemId: x.id, level: x.level }));
-          } else if (dir === 'jp_to_read') {
-            prompt = `What is the reading of「${item.kanji}」?`;
-            options = raw.map((x) => ({ label: x.reading, sub: '', isCorrect: x.id === item.id, itemId: x.id, level: x.level }));
-          } else {
-            prompt = `Which Japanese term means "${item.meaning}"?`;
-            options = raw.map((x) => ({ label: x.kanji, sub: x.reading, isCorrect: x.id === item.id, itemId: x.id, level: x.level }));
-          }
-
-          questions.push({
-            type: 'single',
-            prompt,
-            tag,
-            options,
-            itemIds: [item.id],
-            correctLabels: [`${item.kanji} (${item.reading}) — ${item.meaning}`],
-          });
-        });
-      }
-      return questions;
-    }
-
-    function startObenkyoTest(customQuestions = null) {
-      let questions = customQuestions;
-      if (!questions) {
-        const pool = getObCandidatePool();
-        const errEl = document.getElementById('ob-setup-error');
-        if (pool.length < 4) {
-          errEl.textContent = 'Please select more JLPT levels or switch Filter to "All" (need at least 4 matching items).';
-          errEl.classList.remove('hidden');
-          return;
-        }
-        errEl.classList.add('hidden');
-        const reqCount = parseInt(document.getElementById('ob-count-select').value, 10);
-        questions = buildObenkyoQuestions(pool, reqCount);
-      }
-
-      obSession = {
-        questions,
-        index: 0,
-        selectedIndices: [],
-        answered: false,
-        correctCount: 0,
-        mistakes: [],
-      };
-
+    function shuffleArray(arr) { const c = [...arr]; for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
+    function startObenkyoTest() {
+      const pool = getObCandidatePool();
+      if (pool.length < 4) return;
+      const count = parseInt(document.getElementById('ob-count-select').value, 10);
+      const selected = shuffleArray(pool).slice(0, count);
+      obSession = { questions: selected.map((item) => ({ type: 'single', prompt: `What is the meaning of「${item.kanji}」?`, tag: `${item.level} • Drill`, options: shuffleArray([item, ...shuffleArray(pool.filter((x) => x.id !== item.id)).slice(0, 3)]).map((x) => ({ label: x.meaning, sub: '', isCorrect: x.id === item.id, itemId: x.id })), itemIds: [item.id], correctLabels: [item.meaning] })), index: 0, selectedIndices: [], answered: false, correctCount: 0, mistakes: [] };
       document.getElementById('ob-setup-panel').classList.add('hidden');
       document.getElementById('ob-results-panel').classList.add('hidden');
       document.getElementById('ob-quiz-panel').classList.remove('hidden');
       renderObenkyoQuestion();
     }
-
-    function exitObenkyoTest() {
-      document.getElementById('ob-quiz-panel').classList.add('hidden');
-      document.getElementById('ob-results-panel').classList.add('hidden');
-      document.getElementById('ob-setup-panel').classList.remove('hidden');
-      renderObSetupUI();
-    }
-
+    function exitObenkyoTest() { document.getElementById('ob-quiz-panel').classList.add('hidden'); document.getElementById('ob-results-panel').classList.add('hidden'); document.getElementById('ob-setup-panel').classList.remove('hidden'); renderObSetupUI(); }
     function renderObenkyoQuestion() {
       const q = obSession.questions[obSession.index];
-      const total = obSession.questions.length;
-      document.getElementById('ob-badge-format').textContent = q.type === 'multi' ? 'Multi-Response (Select All)' : 'Multiple Choice';
-      document.getElementById('ob-progress-label').textContent = `Question ${obSession.index + 1} of ${total}`;
+      document.getElementById('ob-progress-label').textContent = `Question ${obSession.index + 1} of ${obSession.questions.length}`;
       document.getElementById('ob-score-live').textContent = `Correct: ${obSession.correctCount}`;
-      document.getElementById('ob-progress-bar').style.width = `${((obSession.index + 1) / total) * 100}%`;
-      document.getElementById('ob-q-tag').textContent = q.tag;
       document.getElementById('ob-q-prompt').textContent = q.prompt;
-
-      document.getElementById('ob-feedback-box').classList.add('hidden');
-      document.getElementById('ob-btn-submit').classList.remove('hidden');
-      document.getElementById('ob-btn-next').classList.add('hidden');
-
-      const grid = document.getElementById('ob-options-grid');
-      grid.innerHTML = '';
-
-      q.options.forEach((opt, idx) => {
-        const isSelected = obSession.selectedIndices.includes(idx);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        let baseCls = 'text-left p-4 rounded-xl border text-sm font-jp transition flex items-start gap-3 focus:outline-none ';
-
-        if (!obSession.answered) {
-          baseCls += isSelected
-            ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-900 dark:text-indigo-100 ring-2 ring-indigo-500/20'
-            : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 text-slate-800 dark:text-slate-100';
-          btn.onclick = () => toggleObOption(idx);
-        } else {
-          btn.disabled = true;
-          if (opt.isCorrect && isSelected) {
-            baseCls += 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-semibold';
-          } else if (opt.isCorrect && !isSelected) {
-            baseCls += 'border-amber-400 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 font-semibold';
-          } else if (!opt.isCorrect && isSelected) {
-            baseCls += 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
-          } else {
-            baseCls += 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 text-slate-400 opacity-70';
-          }
-        }
-
-        btn.className = baseCls;
-        const indicator = document.createElement('span');
-        indicator.className = 'w-5 h-5 shrink-0 mt-0.5 flex items-center justify-center text-xs font-bold border ' +
-          (q.type === 'multi' ? 'rounded-md ' : 'rounded-full ') +
-          (isSelected ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-300 dark:border-slate-600');
-        indicator.textContent = isSelected ? '✓' : '';
-
-        const textWrap = document.createElement('div');
-        textWrap.innerHTML = `<p class="font-medium leading-snug">${opt.label}</p>${opt.sub ? `<p class="text-[11px] opacity-75 mt-0.5">${opt.sub}</p>` : ''}`;
-
-        btn.appendChild(indicator);
-        btn.appendChild(textWrap);
-        grid.appendChild(btn);
-      });
+      document.getElementById('ob-options-grid').innerHTML = q.options.map((opt, idx) => `<button type="button" onclick="toggleObOption(${idx})" class="text-left p-4 rounded-xl border text-sm transition ${obSession.selectedIndices.includes(idx) ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60' : 'border-slate-200 dark:border-slate-700'}">${opt.label}</button>`).join('');
+      document.getElementById('ob-btn-submit').classList.toggle('hidden', obSession.answered);
+      document.getElementById('ob-btn-next').classList.toggle('hidden', !obSession.answered);
     }
-
-    function toggleObOption(idx) {
-      if (obSession.answered) return;
-      const q = obSession.questions[obSession.index];
-      if (q.type === 'single') {
-        obSession.selectedIndices = [idx];
-      } else {
-        const pos = obSession.selectedIndices.indexOf(idx);
-        if (pos > -1) obSession.selectedIndices.splice(pos, 1);
-        else obSession.selectedIndices.push(idx);
-      }
-      renderObenkyoQuestion();
-    }
-
+    function toggleObOption(idx) { if (obSession.answered) return; obSession.selectedIndices = [idx]; renderObenkyoQuestion(); }
     function submitObenkyoAnswer() {
-      if (obSession.selectedIndices.length === 0) return;
+      if (!obSession.selectedIndices.length) return;
       obSession.answered = true;
       const q = obSession.questions[obSession.index];
-      const correctIndices = q.options.map((o, i) => (o.isCorrect ? i : -1)).filter((i) => i !== -1);
-      const exactMatch =
-        obSession.selectedIndices.length === correctIndices.length &&
-        correctIndices.every((i) => obSession.selectedIndices.includes(i));
-      const pickedSomeRight = obSession.selectedIndices.some((i) => correctIndices.includes(i));
-
-      // Update global stats + Obenkyo mastery dots
-      stats.answered += 1;
-      if (exactMatch) {
-        stats.correct += 1;
-        stats.streak += 1;
-        obSession.correctCount += 1;
-        q.itemIds.forEach((id) => { stats.itemStatus[id] = 'green'; });
-      } else {
-        stats.streak = 0;
-        const newStatus = pickedSomeRight && q.type === 'multi' ? 'amber' : 'red';
-        q.itemIds.forEach((id) => { stats.itemStatus[id] = newStatus; });
-        obSession.mistakes.push({
-          question: q,
-          picked: obSession.selectedIndices.map((i) => q.options[i].label).join(', '),
-          correct: q.correctLabels.join(', '),
-        });
-      }
-      saveStats();
-
-      renderObenkyoQuestion();
-      const fb = document.getElementById('ob-feedback-box');
-      fb.classList.remove('hidden', 'border-emerald-200', 'bg-emerald-50/70', 'border-rose-200', 'bg-rose-50/70');
-      if (exactMatch) {
-        fb.classList.add('border-emerald-200', 'bg-emerald-50/70', 'dark:bg-emerald-950/30');
-        document.getElementById('ob-feedback-title').innerHTML = `<span class="text-emerald-700 dark:text-emerald-400">✓ Exact Match! 正解</span>`;
-      } else {
-        fb.classList.add('border-rose-200', 'bg-rose-50/70', 'dark:bg-rose-950/30');
-        document.getElementById('ob-feedback-title').innerHTML = `<span class="text-rose-700 dark:text-rose-400">✕ Not quite (Amber = missed, Red = wrong)</span>`;
-      }
-      document.getElementById('ob-feedback-detail').textContent = `Correct answer(s): ${q.correctLabels.join(' • ')}`;
-
-      document.getElementById('ob-btn-submit').classList.add('hidden');
-      const nextBtn = document.getElementById('ob-btn-next');
-      nextBtn.textContent = obSession.index === obSession.questions.length - 1 ? 'View Results & Mistakes →' : 'Next Question →';
-      nextBtn.classList.remove('hidden');
+      const ok = q.options[obSession.selectedIndices[0]].isCorrect;
+      stats.answered++; if (ok) { stats.correct++; stats.streak++; obSession.correctCount++; stats.itemStatus[q.itemIds[0]] = 'green'; } else { stats.streak = 0; stats.itemStatus[q.itemIds[0]] = 'red'; }
+      saveStats(); renderObenkyoQuestion();
     }
+    function nextObenkyoQuestion() { if (obSession.index < obSession.questions.length - 1) { obSession.index++; obSession.selectedIndices = []; obSession.answered = false; renderObenkyoQuestion(); } else { exitObenkyoTest(); } }
+    function retryObenkyoMissed() { exitObenkyoTest(); }
 
-    function nextObenkyoQuestion() {
-      if (obSession.index < obSession.questions.length - 1) {
-        obSession.index++;
-        obSession.selectedIndices = [];
-        obSession.answered = false;
-        renderObenkyoQuestion();
-      } else {
-        showObenkyoResults();
-      }
-    }
-
-    function showObenkyoResults() {
-      const total = obSession.questions.length;
-      const pct = total > 0 ? Math.round((obSession.correctCount / total) * 100) : 0;
-      document.getElementById('ob-res-score').textContent = `${obSession.correctCount} / ${total}`;
-      document.getElementById('ob-res-pct').textContent = `${pct}%`;
-
-      const mistakesPane = document.getElementById('ob-mistakes-pane');
-      const retryBtn = document.getElementById('ob-btn-retry-missed');
-
-      if (obSession.mistakes.length > 0) {
-        mistakesPane.classList.remove('hidden');
-        retryBtn.classList.remove('hidden');
-        document.getElementById('ob-mistakes-count').textContent = `${obSession.mistakes.length} missed`;
-        document.getElementById('ob-mistakes-list').innerHTML = obSession.mistakes.map((m) => `
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
-            <p class="font-jp font-bold text-slate-900 dark:text-white">${m.question.prompt}</p>
-            <p class="text-rose-600 dark:text-rose-400"><span class="font-semibold">You picked:</span> ${m.picked}</p>
-            <p class="text-emerald-600 dark:text-emerald-400"><span class="font-semibold">Correct:</span> ${m.correct}</p>
-          </div>
-        `).join('');
-      } else {
-        mistakesPane.classList.add('hidden');
-        retryBtn.classList.add('hidden');
-      }
-
-      document.getElementById('ob-quiz-panel').classList.add('hidden');
-      document.getElementById('ob-results-panel').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function retryObenkyoMissed() {
-      const missedQs = obSession.mistakes.map((m) => m.question);
-      if (missedQs.length > 0) startObenkyoTest(missedQs);
-    }
-
-    /* =========================================================================
-     * 7. JLPT <-> BJT PROGRESSION MAP
-     * ========================================================================= */
     function renderProgressionView() {
       ['N4', 'N3', 'N2', 'N1'].forEach((lvl) => {
         const gItems = GRAMMAR_ITEMS.filter((g) => g.level === lvl);
         const kItems = KANJI_ITEMS.filter((k) => k.level === lvl);
         const vItems = VOCAB_ITEMS.filter((v) => v.level === lvl);
         const total = gItems.length + kItems.length + vItems.length;
-        const done =
-          gItems.filter((g) => stats.masteredGrammar.includes(g.id)).length +
-          kItems.filter((k) => stats.itemStatus[k.id] === 'green').length +
-          vItems.filter((v) => stats.itemStatus[v.id] === 'green').length;
+        const done = gItems.filter((g) => stats.masteredGrammar.includes(g.id)).length + kItems.filter((k) => stats.itemStatus[k.id] === 'green').length + vItems.filter((v) => stats.itemStatus[v.id] === 'green').length;
         const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-
         document.getElementById(`prog-${lvl.toLowerCase()}-text`).textContent = `${done} / ${total} (${pct}%)`;
         document.getElementById(`prog-${lvl.toLowerCase()}-bar`).style.width = `${pct}%`;
       });
     }
 
-    /* =========================================================================
-     * 8. SHARED QUIZ ENGINE
-     * ========================================================================= */
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
     function startQuiz(mode, customList = null, returnTab = 'dashboard') {
-      let list = customList || (mode === 'mock' ? shuffleArray(QUESTIONS) : QUESTIONS.filter((q) => q.category === mode));
-      if (list.length === 0) return;
-
-      currentSession = {
-        mode,
-        returnTab,
-        questions: list,
-        index: 0,
-        answers: {},
-        timerInterval: null,
-        secondsLeft: 1800,
-      };
-
-      const labelMap = { dashboard: 'Back to Dashboard', grammar: 'Back to Grammar', kanji: 'Back to Kanji' };
-      document.getElementById('quiz-back-label').textContent = labelMap[returnTab] || 'Back';
-
-      const useTimer = mode === 'mock' && document.getElementById('mock-timer-toggle').checked;
-      if (useTimer) startTimer(); else stopTimer();
-
-      ['dashboard', 'grammar', 'kanji', 'progression', 'results'].forEach((v) => document.getElementById(`view-${v}`).classList.add('hidden'));
+      const list = customList || (mode === 'mock' ? shuffleArray(QUESTIONS) : QUESTIONS.filter((q) => q.category === mode));
+      if (!list.length) return;
+      currentSession = { mode, returnTab, questions: list, index: 0, answers: {}, timerInterval: null, secondsLeft: 1800 };
+      ['dashboard', 'grammar', 'kanji', 'obenkyo', 'progression', 'results'].forEach((v) => document.getElementById(`view-${v}`).classList.add('hidden'));
       document.getElementById('view-quiz').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
       renderQuestion();
     }
-
-    function startBookmarkSession() {
-      const saved = QUESTIONS.filter((q) => stats.bookmarks.includes(q.id));
-      if (saved.length === 0) return;
-      startQuiz('bookmarks', saved, 'dashboard');
-    }
-
-    function exitQuiz() {
-      navigateTab(currentSession.returnTab || 'dashboard');
-    }
-
-    function startTimer() {
-      stopTimer();
-      const el = document.getElementById('header-timer');
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-      updateTimerDisplay();
-      currentSession.timerInterval = setInterval(() => {
-        currentSession.secondsLeft--;
-        updateTimerDisplay();
-        if (currentSession.secondsLeft <= 0) {
-          stopTimer();
-          finishSession();
-        }
-      }, 1000);
-    }
-
-    function stopTimer() {
-      if (currentSession.timerInterval) {
-        clearInterval(currentSession.timerInterval);
-        currentSession.timerInterval = null;
-      }
-      const el = document.getElementById('header-timer');
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-
-    function updateTimerDisplay() {
-      const m = Math.floor(currentSession.secondsLeft / 60);
-      const s = currentSession.secondsLeft % 60;
-      document.getElementById('timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
+    function startBookmarkSession() { const saved = QUESTIONS.filter((q) => stats.bookmarks.includes(q.id)); if (saved.length) startQuiz('bookmarks', saved, 'dashboard'); }
+    function exitQuiz() { navigateTab(currentSession.returnTab || 'dashboard'); }
+    function startTimer() {}
+    function stopTimer() { if (currentSession.timerInterval) { clearInterval(currentSession.timerInterval); currentSession.timerInterval = null; } }
     function renderQuestion() {
       const q = currentSession.questions[currentSession.index];
-      const total = currentSession.questions.length;
-      const chosenIndex = currentSession.answers[q.id];
-      const isAnswered = chosenIndex !== undefined;
-
-      document.getElementById('quiz-category-label').textContent = CATEGORY_META[q.category]?.label || 'Practice Quiz';
-      document.getElementById('quiz-progress-text').textContent = `Question ${currentSession.index + 1} of ${total}`;
-      document.getElementById('quiz-progress-bar').style.width = `${((currentSession.index + 1) / total) * 100}%`;
-
-      const passageBox = document.getElementById('quiz-passage-box');
-      if (q.passage) {
-        passageBox.innerHTML = q.passage;
-        passageBox.classList.remove('hidden');
-      } else {
-        passageBox.classList.add('hidden');
-      }
-
+      const chosen = currentSession.answers[q.id];
+      document.getElementById('quiz-category-label').textContent = CATEGORY_META[q.category]?.label || 'Practice';
+      document.getElementById('quiz-progress-text').textContent = `Question ${currentSession.index + 1} of ${currentSession.questions.length}`;
+      const pBox = document.getElementById('quiz-passage-box');
+      pBox.classList.toggle('hidden', !q.passage);
+      if (q.passage) pBox.innerHTML = q.passage;
       document.getElementById('quiz-question-text').innerHTML = q.question;
-      document.getElementById('quiz-hint-text').textContent = q.hint || 'Read the context carefully.';
-      document.getElementById('quiz-hint-box').classList.add('hidden');
-      document.getElementById('btn-hint').textContent = 'Show Hint';
-
-      // Bookmark button visibility (for BJT bank questions)
-      const isBankQ = QUESTIONS.some((x) => x.id === q.id);
-      document.getElementById('btn-bookmark-q').classList.toggle('hidden', !isBankQ);
-      if (isBankQ) updateBookmarkButtonUI(q.id);
-
-      const optionsContainer = document.getElementById('quiz-options');
-      optionsContainer.innerHTML = '';
-
-      q.options.forEach((optText, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'w-full text-left px-5 py-4 rounded-xl border text-sm sm:text-base font-jp transition flex items-start gap-3 focus:outline-none ';
-        if (!isAnswered) {
-          btn.className += 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 text-slate-800 dark:text-slate-100 cursor-pointer';
-          btn.onclick = () => selectAnswer(idx);
-        } else {
-          btn.disabled = true;
-          if (idx === q.answerIndex) {
-            btn.className += 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-semibold';
-          } else if (idx === chosenIndex) {
-            btn.className += 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
-          } else {
-            btn.className += 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 text-slate-400 dark:text-slate-500 opacity-75';
-          }
-        }
-
-        const badge = document.createElement('span');
-        badge.className = 'w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ' +
-          (!isAnswered
-            ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-            : idx === q.answerIndex ? 'bg-emerald-500 text-white' : idx === chosenIndex ? 'bg-rose-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-400');
-        badge.textContent = idx + 1;
-
-        const label = document.createElement('span');
-        label.textContent = optText;
-
-        btn.appendChild(badge);
-        btn.appendChild(label);
-        optionsContainer.appendChild(btn);
-      });
-
-      const feedbackBox = document.getElementById('quiz-feedback');
-      if (isAnswered) {
-        const isCorrect = chosenIndex === q.answerIndex;
-        feedbackBox.classList.remove('hidden', 'border-emerald-200', 'bg-emerald-50/70', 'dark:border-emerald-900', 'dark:bg-emerald-950/30', 'border-rose-200', 'bg-rose-50/70', 'dark:border-rose-900', 'dark:bg-rose-950/30');
-        if (isCorrect) {
-          feedbackBox.classList.add('border-emerald-200', 'bg-emerald-50/70', 'dark:border-emerald-900', 'dark:bg-emerald-950/30');
-          document.getElementById('feedback-header').innerHTML = `<span class="text-emerald-700 dark:text-emerald-400">✓ Correct! 正解</span>`;
-        } else {
-          feedbackBox.classList.add('border-rose-200', 'bg-rose-50/70', 'dark:border-rose-900', 'dark:bg-rose-950/30');
-          document.getElementById('feedback-header').innerHTML = `<span class="text-rose-700 dark:text-rose-400">✕ Incorrect (Correct answer: ${q.answerIndex + 1})</span>`;
-        }
+      document.getElementById('quiz-options').innerHTML = q.options.map((opt, idx) => `<button type="button" onclick="selectAnswer(${idx})" class="w-full text-left px-5 py-4 rounded-xl border font-jp text-sm transition ${chosen === undefined ? 'border-slate-200 dark:border-slate-700 hover:border-indigo-400' : idx === q.answerIndex ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50' : idx === chosen ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50' : 'border-slate-200 opacity-60'}">${opt}</button>`).join('');
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.toggle('hidden', chosen === undefined);
+      if (chosen !== undefined) {
+        document.getElementById('feedback-header').textContent = chosen === q.answerIndex ? '✓ Correct! 正解' : `✕ Incorrect (Answer: ${q.answerIndex + 1})`;
         document.getElementById('feedback-explanation-en').textContent = q.explanationEn || '';
         document.getElementById('feedback-explanation-jp').textContent = q.explanationJp || '';
-      } else {
-        feedbackBox.classList.add('hidden');
-      }
-
-      document.getElementById('btn-prev').disabled = currentSession.index === 0;
-      document.getElementById('btn-skip').classList.toggle('hidden', isAnswered);
-      document.getElementById('btn-next').textContent = currentSession.index === total - 1 ? 'Finish & View Results' : 'Next Question';
-    }
-
-    function selectAnswer(idx) {
-      const q = currentSession.questions[currentSession.index];
-      if (currentSession.answers[q.id] !== undefined) return;
-      currentSession.answers[q.id] = idx;
-      const isCorrect = idx === q.answerIndex;
-
-      stats.answered += 1;
-      if (isCorrect) {
-        stats.correct += 1;
-        stats.streak += 1;
-      } else {
-        stats.streak = 0;
-      }
-      saveStats();
-      renderQuestion();
-    }
-
-    function nextQuestion() {
-      if (currentSession.index < currentSession.questions.length - 1) {
-        currentSession.index++;
-        renderQuestion();
-      } else {
-        finishSession();
       }
     }
-
+    function selectAnswer(idx) { const q = currentSession.questions[currentSession.index]; if (currentSession.answers[q.id] !== undefined) return; currentSession.answers[q.id] = idx; stats.answered++; if (idx === q.answerIndex) { stats.correct++; stats.streak++; } else { stats.streak = 0; } saveStats(); renderQuestion(); }
+    function nextQuestion() { if (currentSession.index < currentSession.questions.length - 1) { currentSession.index++; renderQuestion(); } else { navigateTab('dashboard'); } }
     function skipQuestion() { nextQuestion(); }
-    function prevQuestion() {
-      if (currentSession.index > 0) {
-        currentSession.index--;
-        renderQuestion();
-      }
-    }
-
-    function toggleBookmarkCurrent() {
-      const q = currentSession.questions[currentSession.index];
-      const idx = stats.bookmarks.indexOf(q.id);
-      if (idx > -1) stats.bookmarks.splice(idx, 1);
-      else stats.bookmarks.push(q.id);
-      saveStats();
-      updateBookmarkButtonUI(q.id);
-    }
-
-    function updateBookmarkButtonUI(qId) {
-      const isSaved = stats.bookmarks.includes(qId);
-      const icon = document.getElementById('icon-bookmark-q');
-      const btn = document.getElementById('btn-bookmark-q');
-      icon.setAttribute('fill', isSaved ? 'currentColor' : 'none');
-      btn.classList.toggle('text-indigo-600', isSaved);
-      btn.classList.toggle('dark:text-indigo-400', isSaved);
-      btn.classList.toggle('border-indigo-300', isSaved);
-    }
-
-    function finishSession() {
-      stopTimer();
-      let correctCount = 0;
-      const total = currentSession.questions.length;
-      const byCat = {};
-      lastMissedQuestions = [];
-
-      currentSession.questions.forEach((q) => {
-        if (!byCat[q.category]) byCat[q.category] = { total: 0, correct: 0 };
-        byCat[q.category].total++;
-        if (currentSession.answers[q.id] === q.answerIndex) {
-          correctCount++;
-          byCat[q.category].correct++;
-        } else {
-          lastMissedQuestions.push(q);
-        }
-      });
-
-      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
-      document.getElementById('results-score').textContent = `${correctCount} / ${total}`;
-      document.getElementById('results-percent').textContent = `${pct}%`;
-
-      document.getElementById('results-breakdown').innerHTML = Object.entries(byCat).map(([catKey, data]) => {
-        const p = Math.round((data.correct / data.total) * 100);
-        return `
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-medium text-slate-700 dark:text-slate-200">${CATEGORY_META[catKey]?.short || catKey}</span>
-              <span class="font-semibold tabular-nums text-slate-900 dark:text-white">${data.correct} / ${data.total} (${p}%)</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-              <div class="h-full rounded-full ${p >= 70 ? 'bg-emerald-500' : p >= 40 ? 'bg-amber-500' : 'bg-rose-500'}" style="width: ${p}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const retryBtn = document.getElementById('btn-retry-missed');
-      retryBtn.classList.toggle('hidden', lastMissedQuestions.length === 0);
-      if (lastMissedQuestions.length > 0) {
-        retryBtn.textContent = `Retry Missed Questions (${lastMissedQuestions.length})`;
-      }
-
-      document.getElementById('view-quiz').classList.add('hidden');
-      document.getElementById('view-results').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function retryMissed() {
-      if (lastMissedQuestions.length === 0) return;
-      startQuiz('retry', [...lastMissedQuestions], currentSession.returnTab);
-    }
-
-    /* =========================================================================
-     * 9. RESET MODAL
-     * ========================================================================= */
+    function prevQuestion() { if (currentSession.index > 0) { currentSession.index--; renderQuestion(); } }
+    function toggleBookmarkCurrent() {}
+    function retryMissed() {}
     function openResetModal() { document.getElementById('modal-reset').classList.remove('hidden'); }
     function closeResetModal() { document.getElementById('modal-reset').classList.add('hidden'); }
-    function confirmResetProgress() {
-      stats = {
-        answered: 0, correct: 0, streak: 0, bookmarks: [],
-        masteredGrammar: [], masteredKanji: [],
-        itemStatus: {}, excludedItems: [],
-      };
-      saveStats();
-      closeResetModal();
-    }
+    function confirmResetProgress() { stats = { answered: 0, correct: 0, streak: 0, bookmarks: [], masteredGrammar: [], itemStatus: {}, excludedItems: [] }; saveStats(); closeResetModal(); }
 
-    /* =========================================================================
-     * 10. INIT & EXTERNAL JSON LOADER (GitHub Pages ready)
-     * ========================================================================= */
     async function loadExternalData() {
       try {
         const [kanjiRes, vocabRes, grammarRes] = await Promise.allSettled([
@@ -2334,47 +1310,26 @@
           fetch('./data/vocab.json'),
           fetch('./data/grammar.json'),
         ]);
-
         if (kanjiRes.status === 'fulfilled' && kanjiRes.value.ok) {
-          const extraKanji = await kanjiRes.value.json();
-          const existingIds = new Set(KANJI_ITEMS.map((x) => x.id));
-          extraKanji.forEach((item) => {
-            if (!existingIds.has(item.id)) KANJI_ITEMS.push(item);
-          });
+          const extra = await kanjiRes.value.json();
+          const ids = new Set(KANJI_ITEMS.map((x) => x.id));
+          extra.forEach((item) => { if (!ids.has(item.id)) KANJI_ITEMS.push(item); });
         }
-
         if (vocabRes.status === 'fulfilled' && vocabRes.value.ok) {
-          const extraVocab = await vocabRes.value.json();
-          const existingIds = new Set(VOCAB_ITEMS.map((x) => x.id));
-          extraVocab.forEach((item) => {
-            if (!existingIds.has(item.id)) VOCAB_ITEMS.push(item);
-          });
+          const extra = await vocabRes.value.json();
+          const ids = new Set(VOCAB_ITEMS.map((x) => x.id));
+          extra.forEach((item) => { if (!ids.has(item.id)) VOCAB_ITEMS.push(item); });
         }
-
         if (grammarRes.status === 'fulfilled' && grammarRes.value.ok) {
-          const extraGrammar = await grammarRes.value.json();
-          const existingGIds = new Set(GRAMMAR_ITEMS.map((x) => x.id));
-          extraGrammar.forEach((item) => {
-            if (!existingGIds.has(item.id)) GRAMMAR_ITEMS.push(item);
-          });
+          const extra = await grammarRes.value.json();
+          const ids = new Set(GRAMMAR_ITEMS.map((x) => x.id));
+          extra.forEach((item) => { if (!ids.has(item.id)) GRAMMAR_ITEMS.push(item); });
         }
-
-        // Update dynamic counts in the Library & Obenkyo Test UI
-        const kTab = document.getElementById('lib-tab-kanji');
-        const vTab = document.getElementById('lib-tab-vocab');
-        if (kTab) kTab.textContent = `Kanji (${KANJI_ITEMS.length})`;
-        if (vTab) vTab.textContent = `Vocabulary (${VOCAB_ITEMS.length})`;
-
         updateAllUI();
-        if (!document.getElementById('view-kanji').classList.contains('hidden')) {
-          renderKanjiView();
-        }
-        if (!document.getElementById('view-obenkyo').classList.contains('hidden')) {
-          renderObSetupUI();
-        }
-      } catch (e) {
-        console.info('Using built-in dataset (external JSON not loaded).');
-      }
+        if (!document.getElementById('view-grammar').classList.contains('hidden')) renderGrammarView();
+        if (!document.getElementById('view-kanji').classList.contains('hidden')) renderKanjiView();
+        if (!document.getElementById('view-obenkyo').classList.contains('hidden')) renderObSetupUI();
+      } catch (e) {}
     }
 
     initTheme();
