@@ -1491,9 +1491,16 @@
       }
       try {
         const provider = new GoogleAuthProvider();
-        await signInWithPopup(auth, provider);
+        provider.setCustomParameters({ prompt: 'select_account' });
+        const result = await signInWithPopup(auth, provider);
+        if (result && result.user) {
+          currentUser = result.user;
+          updateAuthUI(result.user);
+          await loadCloudProgress(result.user);
+        }
       } catch (err) {
         console.error('Google Sign-In failed:', err);
+        setSyncStatus('error', err.message || 'Sign-in failed');
       }
     };
 
@@ -1513,19 +1520,18 @@
         db = getFirestore(app);
         auth = getAuth(app);
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
         onAuthStateChanged(auth, async (user) => {
           currentUser = user;
           updateAuthUI(user);
-          if (user) {
+          if (user && !user.isAnonymous) {
             await loadCloudProgress(user);
           }
         });
+
+        // Only use custom token when running inside a hosted sandbox environment
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        }
       } catch (err) {
         console.error('Cloud initialization error:', err);
       }
