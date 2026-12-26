@@ -1378,7 +1378,15 @@
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'bjt-trainer-app';
     const firebaseConfig = typeof __firebase_config !== 'undefined'
       ? JSON.parse(__firebase_config)
-      : null;
+      : {
+          apiKey: "AIzaSyA8OM2z8mDtjf4fgP4WZJYThp56D3WP6-o",
+          authDomain: "bjt-trainer.firebaseapp.com",
+          projectId: "bjt-trainer",
+          storageBucket: "bjt-trainer.firebasestorage.app",
+          messagingSenderId: "371150462359",
+          appId: "1:371150462359:web:9e83c3a16a6360479378d2",
+          measurementId: "G-LQWY342S0F"
+        };
 
     let auth = null;
     let db = null;
