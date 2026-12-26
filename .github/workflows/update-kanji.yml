@@ -15,8 +15,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: python3 scripts/fetch_2000_kanji.py
+      - run: python3 scripts/fetch_vocab_and_grammar.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/kanji.json
-          git diff --staged --quiet || (git commit -m "Auto-expand to 2,100+ kanji" && git push)
+          git add data/kanji.json data/vocab.json data/grammar.json
+          git diff --staged --quiet || (git commit -m "Auto-expand kanji, vocab & grammar databases" && git push)
