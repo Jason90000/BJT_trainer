@@ -1,10 +1,10 @@
 name: Update Kanji Database
 
 on:
-workflow_dispatch: # Adds a manual "Run workflow" button in GitHub
+workflow_dispatch:
 
 permissions:
-contents: write # Allows the action to commit data/kanji.json
+contents: write
 
 jobs:
 build:
