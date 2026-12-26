@@ -1,22 +1,102 @@
 [
 {
-"id": "vo_ext_1",
+"id": "v_ext_1",
 "level": "N2",
-"tag": "Email",
-"kanji": "ご査収",
-"reading": "ごさしゅう",
-"meaning": "Please check and receive (formal)",
-"example": "添付の請求書をご査収ください。",
-"exampleEn": "Please check and receive the attached invoice."
+"tag": "Finance",
+"kanji": "決算",
+"reading": "けっさん",
+"meaning": "Settlement of accounts / Financial results",
+"example": "今期の決算報告書を確認する。",
+"exampleEn": "Review this term's financial results report."
 },
 {
-"id": "vo_ext_2",
+"id": "v_ext_2",
 "level": "N1",
-"tag": "Legal",
-"kanji": "合意書",
-"reading": "ごういしょ",
-"meaning": "Written agreement / Memorandum of understanding",
-"example": "双方で合意書に署名・捺印した。",
-"exampleEn": "Both parties signed and stamped the written agreement."
+"tag": "Governance",
+"kanji": "取締役",
+"reading": "とりしまりやく",
+"meaning": "Company director / Board member",
+"example": "取締役会で新規事業が承認された。",
+"exampleEn": "The new business was approved at the board meeting."
+},
+{
+"id": "v_ext_3",
+"level": "N3",
+"tag": "Management",
+"kanji": "営業",
+"reading": "えいぎょう",
+"meaning": "Sales / Business operations",
+"example": "営業部と連携して対応します。",
+"exampleEn": "We will coordinate with the sales department."
+},
+{
+"id": "v_ext_4",
+"level": "N3",
+"tag": "HR",
+"kanji": "総務",
+"reading": "そうむ",
+"meaning": "General affairs",
+"example": "備品の発注は総務部へ依頼する。",
+"exampleEn": "Request office supplies through General Affairs."
+},
+{
+"id": "v_ext_5",
+"level": "N3",
+"tag": "Finance",
+"kanji": "経理",
+"reading": "けいり",
+"meaning": "Accounting",
+"example": "領収書を経理部に提出してください。",
+"exampleEn": "Please submit the receipt to Accounting."
+},
+{
+"id": "v_ext_6",
+"level": "N2",
+"tag": "Sales",
+"kanji": "提案",
+"reading": "ていあん",
+"meaning": "Proposal / Suggestion",
+"example": "新しいプランをご提案いたします。",
+"exampleEn": "We would like to propose a new plan."
+},
+{
+"id": "v_ext_7",
+"level": "N2",
+"tag": "Decision",
+"kanji": "実施",
+"reading": "じっし",
+"meaning": "Implementation / Execution",
+"example": "来月より新制度を実施します。",
+"exampleEn": "The new system will be implemented from next month."
+},
+{
+"id": "v_ext_8",
+"level": "N2",
+"tag": "Finance",
+"kanji": "削減",
+"reading": "さくげん",
+"meaning": "Reduction / Cutback",
+"example": "コスト削減に取り組んでいます。",
+"exampleEn": "We are working on cost reduction."
+},
+{
+"id": "v_ext_9",
+"level": "N1",
+"tag": "Strategy",
+"kanji": "買収",
+"reading": "ばいしゅう",
+"meaning": "Acquisition / Buyout (M&A)",
+"example": "海外企業の買収を発表した。",
+"exampleEn": "Announced the acquisition of an overseas company."
+},
+{
+"id": "v_ext_10",
+"level": "N1",
+"tag": "Strategy",
+"kanji": "合併",
+"reading": "がっぺい",
+"meaning": "Merger",
+"example": "両社は来春に合併する予定だ。",
+"exampleEn": "The two companies plan to merge next spring."
 }
 ]
