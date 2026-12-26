@@ -1,0 +1,22 @@
+[
+{
+"id": "k_ext_1",
+"level": "N2",
+"tag": "Finance",
+"kanji": "決算",
+"reading": "けっさん",
+"meaning": "Settlement of accounts / Financial results",
+"example": "今期の決算報告書を確認する。",
+"exampleEn": "Review this term's financial results report."
+},
+{
+"id": "k_ext_2",
+"level": "N1",
+"tag": "Governance",
+"kanji": "取締役",
+"reading": "とりしまりやく",
+"meaning": "Company director / Board member",
+"example": "取締役会で新規事業が承認された。",
+"exampleEn": "The new business was approved at the board meeting."
+}
+]
