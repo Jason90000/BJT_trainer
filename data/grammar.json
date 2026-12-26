@@ -1,122 +1,502 @@
 [
-  {
-    "id": "g_ext_1",
-    "level": "N3",
-    "bjtBand": "J4–J3",
-    "pattern": "～ために",
-    "meaning": "In order to / for the purpose of",
-    "structure": "V-dict / N+の + ために",
-    "exampleJp": "売上を伸ばすために新戦略を立てる。",
-    "exampleEn": "Formulate a new strategy in order to boost sales."
-  },
-  {
-    "id": "g_ext_2",
-    "level": "N3",
-    "bjtBand": "J4–J3",
-    "pattern": "～ことにする",
-    "meaning": "To decide to (personal/company decision)",
-    "structure": "V-dict / V-ない + ことにする",
-    "exampleJp": "来週からリモートワークを週3日にすることにしました。",
-    "exampleEn": "We decided to do remote work 3 days a week starting next week."
-  },
-  {
-    "id": "g_ext_3",
-    "level": "N3",
-    "bjtBand": "J4–J3",
-    "pattern": "～ことになる",
-    "meaning": "It has been decided that / turns out that",
-    "structure": "V-dict / V-ない + ことになる",
-    "exampleJp": "来月大阪支店へ出張することになりました。",
-    "exampleEn": "It has been decided that I will go on a business trip to Osaka next month."
-  },
-  {
-    "id": "g_ext_4",
-    "level": "N2",
-    "bjtBand": "J3–J2",
-    "pattern": "～にあたって",
-    "meaning": "On the occasion of / prior to doing something important",
-    "structure": "N / V-dict + にあたって",
-    "exampleJp": "新規プロジェクトの立ち上げにあたって会議を行う。",
-    "exampleEn": "Hold a meeting prior to launching the new project."
-  },
-  {
-    "id": "g_ext_5",
-    "level": "N2",
-    "bjtBand": "J3–J2",
-    "pattern": "～うえで",
-    "meaning": "After doing / upon doing",
-    "structure": "V-た / N+の + うえで",
-    "exampleJp": "内容をご確認のうえでご返信ください。",
-    "exampleEn": "Please reply after confirming the contents."
-  },
-  {
-    "id": "g_ext_6",
-    "level": "N2",
-    "bjtBand": "J3–J2",
-    "pattern": "～に限り（かぎり）",
-    "meaning": "Limited to / only for",
-    "structure": "N + に限り",
-    "exampleJp": "本日ご契約のお客様に限り割引いたします。",
-    "exampleEn": "Discount applies only to customers who sign today."
-  },
-  {
-    "id": "g_ext_7",
-    "level": "N2",
-    "bjtBand": "J3–J2",
-    "pattern": "～に関して（にかんして）",
-    "meaning": "Regarding / with respect to (formal)",
-    "structure": "N + に関して",
-    "exampleJp": "本件に関してご不明な点があればお知らせください。",
-    "exampleEn": "Please let us know if you have any questions regarding this matter."
-  },
-  {
-    "id": "g_ext_8",
-    "level": "N2",
-    "bjtBand": "J3–J2",
-    "pattern": "～を通じて（をつうじて）",
-    "meaning": "Through / via (a medium or person)",
-    "structure": "N + を通じて",
-    "exampleJp": "代理店を通じて製品を販売しています。",
-    "exampleEn": "We sell our products through an agency."
-  },
-  {
-    "id": "g_ext_9",
-    "level": "N1",
-    "bjtBand": "J2–J1+",
-    "pattern": "～に鑑み（にかんがみ）",
-    "meaning": "In light of / considering (formal)",
-    "structure": "N + に鑑み",
-    "exampleJp": "諸般の事情に鑑み、計画を見直す。",
-    "exampleEn": "In light of various circumstances, we will review the plan."
-  },
-  {
-    "id": "g_ext_10",
-    "level": "N1",
-    "bjtBand": "J2–J1+",
-    "pattern": "～を問わず（をとわず）",
-    "meaning": "Regardless of / irrespective of",
-    "structure": "N + を問わず",
-    "exampleJp": "経験の有無を問わずご応募いただけます。",
-    "exampleEn": "You may apply regardless of experience."
-  },
-  {
-    "id": "g_ext_11",
-    "level": "N1",
-    "bjtBand": "J2–J1+",
-    "pattern": "～かねない",
-    "meaning": "Might / runs the risk of (negative outcome)",
-    "structure": "V-stem + かねない",
-    "exampleJp": "対応が遅れれば信頼を失いかねない。",
-    "exampleEn": "If the response is delayed, we risk losing trust."
-  },
-  {
-    "id": "g_ext_12",
-    "level": "N1",
-    "bjtBand": "J2–J1+",
-    "pattern": "～を余儀なくされる",
-    "meaning": "To be forced/compelled to",
-    "structure": "N + を余儀なくされる",
-    "exampleJp": "供給不足により減産を余儀なくされた。",
-    "exampleEn": "We were forced to cut production due to supply shortages."
-  }
+{
+"id": "g_ext_1",
+"level": "N3",
+"bjtBand": "J4–J3",
+"pattern": "～ために",
+"meaning": "In order to / for the purpose of",
+"structure": "V-dict / N+の + ために",
+"exampleJp": "売上を伸ばすために新戦略を立てる。",
+"exampleEn": "Formulate a new strategy in order to boost sales."
+},
+{
+"id": "g_ext_2",
+"level": "N3",
+"bjtBand": "J4–J3",
+"pattern": "～ことにする",
+"meaning": "To decide to (personal/company decision)",
+"structure": "V-dict / V-ない + ことにする",
+"exampleJp": "来週からリモートワークを週3日にすることにしました。",
+"exampleEn": "We decided to do remote work 3 days a week starting next week."
+},
+{
+"id": "g_ext_3",
+"level": "N3",
+"bjtBand": "J4–J3",
+"pattern": "～ことになる",
+"meaning": "It has been decided that / turns out that",
+"structure": "V-dict / V-ない + ことになる",
+"exampleJp": "来月大阪支店へ出張することになりました。",
+"exampleEn": "It has been decided that I will go on a business trip to Osaka next month."
+},
+{
+"id": "g_ext_4",
+"level": "N3",
+"bjtBand": "J4–J3",
+"pattern": "～ように",
+"meaning": "So that / in order that (state or non-volitional)",
+"structure": "V-dict / V-ない + ように",
+"exampleJp": "遅刻しないように早めに出発します。",
+"exampleEn": "I will leave early so that I am not late."
+},
+{
+"id": "g_ext_5",
+"level": "N3",
+"bjtBand": "J4–J3",
+"pattern": "～ておく",
+"meaning": "To do in advance / leave in a certain state",
+"structure": "V-て + おく",
+"exampleJp": "会議の前に資料を印刷しておきます。",
+"exampleEn": "I will print the materials in advance before the meeting."
+},
+{
+"id": "g_ext_6",
+"level": "N3",
+"bjtBand": "J4–J3",
+"pattern": "～てみる",
+"meaning": "To try doing something",
+"structure": "V-て + みる",
+"exampleJp": "新しいツールを一度使ってみます。",
+"exampleEn": "I will try using the new tool once."
+},
+{
+"id": "g_ext_7",
+"level": "N3",
+"bjtBand": "J4–J3",
+"pattern": "～はずだ",
+"meaning": "Should be / expected to be",
+"structure": "Plain form / N+の / な-adj+な + はずだ",
+"exampleJp": "荷物は今日届くはずです。",
+"exampleEn": "The package should arrive today."
+},
+{
+"id": "g_ext_8",
+"level": "N3",
+"bjtBand": "J4–J3",
+"pattern": "～べきだ",
+"meaning": "Should / ought to (obligation/advice)",
+"structure": "V-dict + べきだ",
+"exampleJp": "早めに上司に報告すべきです。",
+"exampleEn": "You should report to your boss early."
+},
+{
+"id": "g_ext_9",
+"level": "N3",
+"bjtBand": "J4–J3",
+"pattern": "～によって",
+"meaning": "By means of / depending on / due to",
+"structure": "N + によって",
+"exampleJp": "部署によって勤務時間が異なります。",
+"exampleEn": "Working hours differ depending on the department."
+},
+{
+"id": "g_ext_10",
+"level": "N3",
+"bjtBand": "J4–J3",
+"pattern": "～に対して（にたいして）",
+"meaning": "Toward / in contrast to / regarding",
+"structure": "N + に対して",
+"exampleJp": "お客様に対して丁寧な対応を心がける。",
+"exampleEn": "Keep polite service toward customers in mind."
+},
+{
+"id": "g_ext_11",
+"level": "N3",
+"bjtBand": "J4–J3",
+"pattern": "～最中（さいちゅう）",
+"meaning": "In the middle of doing something",
+"structure": "V-ている / N+の + 最中",
+"exampleJp": "ただいま会議の最中ですので折り返します。",
+"exampleEn": "I am in the middle of a meeting right now, so I will call back."
+},
+{
+"id": "g_ext_12",
+"level": "N3",
+"bjtBand": "J4–J3",
+"pattern": "～ばかり",
+"meaning": "Just did / nothing but / only",
+"structure": "V-た / N + ばかり",
+"exampleJp": "先ほどメールを送ったばかりです。",
+"exampleEn": "I just sent the email a moment ago."
+},
+{
+"id": "g_ext_13",
+"level": "N3",
+"bjtBand": "J4–J3",
+"pattern": "～たびに",
+"meaning": "Every time / whenever",
+"structure": "V-dict / N+の + たびに",
+"exampleJp": "出張のたびにお土産を買って帰る。",
+"exampleEn": "I buy souvenirs every time I go on a business trip."
+},
+{
+"id": "g_ext_14",
+"level": "N3",
+"bjtBand": "J4–J3",
+"pattern": "～ながら",
+"meaning": "While doing (simultaneous action)",
+"structure": "V-stem + ながら",
+"exampleJp": "メモを取りながら説明を聞く。",
+"exampleEn": "Listen to the explanation while taking notes."
+},
+{
+"id": "g_ext_15",
+"level": "N3",
+"bjtBand": "J4–J3",
+"pattern": "～せいで",
+"meaning": "Because of (negative outcome)",
+"structure": "Plain form / N+の + せいで",
+"exampleJp": "システムの不具合のせいで作業が遅れた。",
+"exampleEn": "Work was delayed because of a system glitch."
+},
+{
+"id": "g_ext_16",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～にあたって",
+"meaning": "On the occasion of / prior to doing something important",
+"structure": "N / V-dict + にあたって",
+"exampleJp": "新規プロジェクトの立ち上げにあたって会議を行う。",
+"exampleEn": "Hold a meeting prior to launching the new project."
+},
+{
+"id": "g_ext_17",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～うえで",
+"meaning": "After doing / upon doing",
+"structure": "V-た / N+の + うえで",
+"exampleJp": "内容をご確認のうえでご返信ください。",
+"exampleEn": "Please reply after confirming the contents."
+},
+{
+"id": "g_ext_18",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～に限り（かぎり）",
+"meaning": "Limited to / only for",
+"structure": "N + に限り",
+"exampleJp": "本日ご契約のお客様に限り割引いたします。",
+"exampleEn": "Discount applies only to customers who sign today."
+},
+{
+"id": "g_ext_19",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～に関して（にかんして）",
+"meaning": "Regarding / with respect to (formal)",
+"structure": "N + に関して",
+"exampleJp": "本件に関してご不明な点があればお知らせください。",
+"exampleEn": "Please let us know if you have any questions regarding this matter."
+},
+{
+"id": "g_ext_20",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～を通じて（をつうじて）",
+"meaning": "Through / via (a medium or person)",
+"structure": "N + を通じて",
+"exampleJp": "代理店を通じて製品を販売しています。",
+"exampleEn": "We sell our products through an agency."
+},
+{
+"id": "g_ext_21",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～に基づいて（にもとづいて）",
+"meaning": "Based on / on the basis of",
+"structure": "N + に基づいて",
+"exampleJp": "調査データに基づいて改善策を提案する。",
+"exampleEn": "Propose improvement measures based on survey data."
+},
+{
+"id": "g_ext_22",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～に応じて（におうじて）",
+"meaning": "In accordance with / depending on",
+"structure": "N + に応じて",
+"exampleJp": "ご予算に応じてプランをご提案します。",
+"exampleEn": "We will propose a plan according to your budget."
+},
+{
+"id": "g_ext_23",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～にもかかわらず",
+"meaning": "Despite / in spite of",
+"structure": "N / Plain form + にもかかわらず",
+"exampleJp": "ご多忙にもかかわらずご出席いただきありがとうございます。",
+"exampleEn": "Thank you for attending despite your busy schedule."
+},
+{
+"id": "g_ext_24",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～につき",
+"meaning": "Due to / per (formal notice)",
+"structure": "N + につき",
+"exampleJp": "システムメンテナンスにつき、一時停止いたします。",
+"exampleEn": "Service will be temporarily suspended due to system maintenance."
+},
+{
+"id": "g_ext_25",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～にわたって",
+"meaning": "Over / spanning (time, area, quantity)",
+"structure": "N + にわたって",
+"exampleJp": "3日間にわたり研修を実施しました。",
+"exampleEn": "We conducted training over a period of three days."
+},
+{
+"id": "g_ext_26",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～をもとに",
+"meaning": "Based on / using as a foundation",
+"structure": "N + をもとに",
+"exampleJp": "昨年の実績をもとに目標を設定する。",
+"exampleEn": "Set goals based on last year's results."
+},
+{
+"id": "g_ext_27",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～をはじめ",
+"meaning": "Starting with / including (representative example)",
+"structure": "N + をはじめ",
+"exampleJp": "社長をはじめ役員全員が出席した。",
+"exampleEn": "All executives, starting with the president, attended."
+},
+{
+"id": "g_ext_28",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～に加えて（にくわえて）",
+"meaning": "In addition to",
+"structure": "N + に加えて",
+"exampleJp": "人件費に加えて輸送費も上昇している。",
+"exampleEn": "In addition to labor costs, shipping costs are also rising."
+},
+{
+"id": "g_ext_29",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～つつある",
+"meaning": "Is in the process of / gradually becoming",
+"structure": "V-stem + つつある",
+"exampleJp": "業績は徐々に回復しつつある。",
+"exampleEn": "Business performance is gradually recovering."
+},
+{
+"id": "g_ext_30",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～おそれがある",
+"meaning": "There is a risk/danger that (negative)",
+"structure": "V-dict / N+の + おそれがある",
+"exampleJp": "納期が遅延するおそれがあります。",
+"exampleEn": "There is a risk that the delivery deadline will be delayed."
+},
+{
+"id": "g_ext_31",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～にほかならない",
+"meaning": "Is nothing other than / precisely because",
+"structure": "N + にほかならない",
+"exampleJp": "今回の成功はチーム全員の努力の結果にほかならない。",
+"exampleEn": "This success is nothing other than the result of the whole team's effort."
+},
+{
+"id": "g_ext_32",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～かねる",
+"meaning": "Unable to / hesitant to (polite refusal)",
+"structure": "V-stem + かねる",
+"exampleJp": "そのご要望にはお応えしかねます。",
+"exampleEn": "We regret that we are unable to meet that request."
+},
+{
+"id": "g_ext_33",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～ざるを得ない（ざるをえない）",
+"meaning": "Have no choice but to / cannot help but",
+"structure": "V-ない (drop ない) + ざるを得ない (する→せざる)",
+"exampleJp": "予算不足のため計画を縮小せざるを得ない。",
+"exampleEn": "We have no choice but to scale down the plan due to budget shortages."
+},
+{
+"id": "g_ext_34",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～ない限り（かぎり）",
+"meaning": "Unless ~",
+"structure": "V-ない + 限り",
+"exampleJp": "承認がない限り発注できません。",
+"exampleEn": "We cannot place an order unless there is approval."
+},
+{
+"id": "g_ext_35",
+"level": "N2",
+"bjtBand": "J3–J2",
+"pattern": "～にあたらない",
+"meaning": "Not worth / no need to",
+"structure": "V-dict / N + にあたらない",
+"exampleJp": "軽微な修正なので心配するにあたりません。",
+"exampleEn": "It is a minor revision, so there is no need to worry."
+},
+{
+"id": "g_ext_36",
+"level": "N1",
+"bjtBand": "J2–J1+",
+"pattern": "～に鑑み（にかんがみ）",
+"meaning": "In light of / considering (formal)",
+"structure": "N + に鑑み",
+"exampleJp": "諸般の事情に鑑み、計画を見直す。",
+"exampleEn": "In light of various circumstances, we will review the plan."
+},
+{
+"id": "g_ext_37",
+"level": "N1",
+"bjtBand": "J2–J1+",
+"pattern": "～を問わず（をとわず）",
+"meaning": "Regardless of / irrespective of",
+"structure": "N + を問わず",
+"exampleJp": "経験の有無を問わずご応募いただけます。",
+"exampleEn": "You may apply regardless of experience."
+},
+{
+"id": "g_ext_38",
+"level": "N1",
+"bjtBand": "J2–J1+",
+"pattern": "～かねない",
+"meaning": "Might / runs the risk of (negative outcome)",
+"structure": "V-stem + かねない",
+"exampleJp": "対応が遅れれば信頼を失いかねない。",
+"exampleEn": "If the response is delayed, we risk losing trust."
+},
+{
+"id": "g_ext_39",
+"level": "N1",
+"bjtBand": "J2–J1+",
+"pattern": "～を余儀なくされる",
+"meaning": "To be forced/compelled to",
+"structure": "N + を余儀なくされる",
+"exampleJp": "供給不足により減産を余儀なくされた。",
+"exampleEn": "We were forced to cut production due to supply shortages."
+},
+{
+"id": "g_ext_40",
+"level": "N1",
+"bjtBand": "J2–J1+",
+"pattern": "～に即して（にそくして）",
+"meaning": "In accordance with / conforming to (facts, rules)",
+"structure": "N + に即して",
+"exampleJp": "就業規則に即して厳正に対処する。",
+"exampleEn": "Handle strictly in accordance with employment regulations."
+},
+{
+"id": "g_ext_41",
+"level": "N1",
+"bjtBand": "J2–J1+",
+"pattern": "～をもって",
+"meaning": "As of (date) / by means of (formal)",
+"structure": "N + をもって",
+"exampleJp": "本日をもって受付を終了いたします。",
+"exampleEn": "Applications will close as of today."
+},
+{
+"id": "g_ext_42",
+"level": "N1",
+"bjtBand": "J2–J1+",
+"pattern": "～に至る（にいたる）",
+"meaning": "To lead up to / reach the point of",
+"structure": "N / V-dict + に至る",
+"exampleJp": "長期の交渉を経て合意に至った。",
+"exampleEn": "After long negotiations, we reached an agreement."
+},
+{
+"id": "g_ext_43",
+"level": "N1",
+"bjtBand": "J2–J1+",
+"pattern": "～ともなると",
+"meaning": "When it comes to / once you reach the level of",
+"structure": "N / V-dict + ともなると",
+"exampleJp": "海外支店の責任者ともなると責任が重い。",
+"exampleEn": "Once you become head of an overseas branch, the responsibility is heavy."
+},
+{
+"id": "g_ext_44",
+"level": "N1",
+"bjtBand": "J2–J1+",
+"pattern": "～いかんにかかわらず",
+"meaning": "Regardless of / irrespective of (very formal)",
+"structure": "N (+ の) + いかんにかかわらず",
+"exampleJp": "理由のいかんにかかわらず返品は不可とする。",
+"exampleEn": "Returns are not accepted regardless of the reason."
+},
+{
+"id": "g_ext_45",
+"level": "N1",
+"bjtBand": "J2–J1+",
+"pattern": "～に堪えない（にたえない）",
+"meaning": "Cannot bear / deeply (grateful/regretful)",
+"structure": "N / V-dict + に堪えない",
+"exampleJp": "ご支援を賜り感謝に堪えません。",
+"exampleEn": "We cannot express how deeply grateful we are for your support."
+},
+{
+"id": "g_ext_46",
+"level": "N1",
+"bjtBand": "J2–J1+",
+"pattern": "～を皮切りに（をかわきりに）",
+"meaning": "Starting with (first of a series of events)",
+"structure": "N + を皮切りに",
+"exampleJp": "東京公演を皮切りに全国で説明会を行う。",
+"exampleEn": "Starting with Tokyo, we will hold briefings nationwide."
+},
+{
+"id": "g_ext_47",
+"level": "N1",
+"bjtBand": "J2–J1+",
+"pattern": "～に足る（にたる）",
+"meaning": "Worthy of / sufficient to",
+"structure": "V-dict / N + に足る",
+"exampleJp": "信頼に足るパートナー企業を選定する。",
+"exampleEn": "Select a partner company worthy of trust."
+},
+{
+"id": "g_ext_48",
+"level": "N1",
+"bjtBand": "J2–J1+",
+"pattern": "～の極み（のきわみ）",
+"meaning": "The height of / utmost (formal)",
+"structure": "N + の極み",
+"exampleJp": "このような賞をいただき光栄の極みです。",
+"exampleEn": "It is the utmost honor to receive such an award."
+},
+{
+"id": "g_ext_49",
+"level": "N1",
+"bjtBand": "J2–J1+",
+"pattern": "～んがため（に）",
+"meaning": "In order to (very formal / literary)",
+"structure": "V-ない (drop ない) + んがため (する→せんがため)",
+"exampleJp": "目標を達成せんがため全力を尽くす。",
+"exampleEn": "We will do our utmost in order to achieve the target."
+},
+{
+"id": "g_ext_50",
+"level": "N1",
+"bjtBand": "J2–J1+",
+"pattern": "～たところで",
+"meaning": "Even if one did ~ (it wouldn't help)",
+"structure": "V-た + ところで",
+"exampleJp": "今さら急いだところで間に合わない。",
+"exampleEn": "Even if we hurry now, we won't make it in time."
+}
 ]
