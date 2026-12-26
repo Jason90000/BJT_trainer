@@ -1,0 +1,22 @@
+[
+{
+"id": "vo_ext_1",
+"level": "N2",
+"tag": "Email",
+"kanji": "ご査収",
+"reading": "ごさしゅう",
+"meaning": "Please check and receive (formal)",
+"example": "添付の請求書をご査収ください。",
+"exampleEn": "Please check and receive the attached invoice."
+},
+{
+"id": "vo_ext_2",
+"level": "N1",
+"tag": "Legal",
+"kanji": "合意書",
+"reading": "ごういしょ",
+"meaning": "Written agreement / Memorandum of understanding",
+"example": "双方で合意書に署名・捺印した。",
+"exampleEn": "Both parties signed and stamped the written agreement."
+}
+]
