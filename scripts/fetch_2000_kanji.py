@@ -10,7 +10,10 @@ import json
 import urllib.request
 from pathlib import Path
 
-SOURCE_URL = "https://raw.githubusercontent.com/davidluzgouveia/kanji-data/master/kanji-joyo.json"
+SOURCE_URLS = [
+    "https://raw.githubusercontent.com/davidluzgouveia/kanji-data/master/kanji-jouyou.json",
+    "https://raw.githubusercontent.com/davidluzgouveia/kanji-data/master/kanji.json",
+]
 OUT_PATH = Path(__file__).resolve().parent.parent / "data" / "kanji.json"
 
 LEVEL_MAP = {
@@ -22,9 +25,19 @@ LEVEL_MAP = {
 
 
 def main():
-    print(f"Downloading Joyo Kanji dataset from {SOURCE_URL} ...")
-    with urllib.request.urlopen(SOURCE_URL, timeout=30) as resp:
-        raw = json.loads(resp.read().decode("utf-8"))
+    raw = None
+    for url in SOURCE_URLS:
+        try:
+            print(f"Downloading Joyo Kanji dataset from {url} ...")
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = json.loads(resp.read().decode("utf-8"))
+            break
+        except Exception as e:
+            print(f"Failed ({e}), trying next URL...")
+
+    if raw is None:
+        raise RuntimeError("Could not download kanji dataset from any source URL.")
 
     # Preserve existing custom/business entries if data/kanji.json already exists
     existing = []
