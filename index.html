@@ -100,14 +100,6 @@
           <span class="hidden sm:inline">Furigana: </span><span id="furigana-status">ON</span>
         </button>
 
-        <button onclick="startBookmarkSession()" id="btn-bookmarks" class="relative px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1" title="Review Bookmarked Questions">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
-          </svg>
-          <span class="hidden md:inline">Saved</span>
-          <span id="bookmark-count-badge" class="hidden ml-0.5 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300">0</span>
-        </button>
-
         <button onclick="toggleTheme()" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Toggle Dark Mode" title="Toggle Dark Mode">
           <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -493,6 +485,13 @@
           <button onclick="setKanjiLevel('N3')" data-klevel="N3" class="k-level-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">N3</button>
           <button onclick="setKanjiLevel('N2')" data-klevel="N2" class="k-level-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">N2</button>
           <button onclick="setKanjiLevel('N1')" data-klevel="N1" class="k-level-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">N1</button>
+          <select id="lib-mastery-filter" onchange="setKanjiMasteryFilter(this.value)" class="ml-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500">
+            <option value="ALL">Mastery: All</option>
+            <option value="UNTESTED">Untested</option>
+            <option value="green">Mastered</option>
+            <option value="amber">Learning</option>
+            <option value="red">Missed</option>
+          </select>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -976,6 +975,7 @@
     let libraryPool = 'kanji';
     let librarySearch = '';
     let kanjiFilterLevel = 'ALL';
+    let kanjiFilterMastery = 'ALL';
     let kanjiSubView = 'grid';
     let flashcardIndex = 0;
 
@@ -1117,8 +1117,10 @@
       document.getElementById('count-expression').textContent = `${QUESTIONS.filter((q) => q.category === 'expression').length} Questions`;
       document.getElementById('count-reading').textContent = `${QUESTIONS.filter((q) => q.category === 'reading').length} Questions`;
       const badge = document.getElementById('bookmark-count-badge');
-      badge.textContent = stats.bookmarks.length;
-      badge.classList.toggle('hidden', stats.bookmarks.length === 0);
+      if (badge) {
+        badge.textContent = stats.bookmarks.length;
+        badge.classList.toggle('hidden', stats.bookmarks.length === 0);
+      }
       const gSub = document.getElementById('grammar-subtitle');
       if (gSub) gSub.textContent = `${GRAMMAR_ITEMS.length} business grammar patterns mapped from JLPT N3 to N1.`;
       const kTab = document.getElementById('lib-tab-kanji');
@@ -1137,6 +1139,7 @@
 
     function setLibraryPool(pool) { libraryPool = pool; flashcardIndex = 0; renderKanjiView(); }
     function setKanjiLevel(lvl) { kanjiFilterLevel = lvl; flashcardIndex = 0; renderKanjiView(); }
+    function setKanjiMasteryFilter(val) { kanjiFilterMastery = val || 'ALL'; flashcardIndex = 0; renderKanjiView(); }
     function setKanjiSubView(view) { kanjiSubView = view; renderKanjiView(); }
     function setLibrarySearch(val) { librarySearch = (val || '').trim().toLowerCase(); flashcardIndex = 0; renderKanjiView(); }
     function flipFlashcard() { document.getElementById('fc-inner').classList.toggle('rotate-y-180'); }
@@ -1148,6 +1151,11 @@
       const source = libraryPool === 'vocab' ? VOCAB_ITEMS : KANJI_ITEMS;
       return source.filter((item) => {
         if (kanjiFilterLevel !== 'ALL' && item.level !== kanjiFilterLevel) return false;
+        if (kanjiFilterMastery !== 'ALL') {
+          const st = stats.itemStatus[item.id];
+          if (kanjiFilterMastery === 'UNTESTED' && st) return false;
+          if (kanjiFilterMastery !== 'UNTESTED' && st !== kanjiFilterMastery) return false;
+        }
         if (!librarySearch) return true;
         return item.kanji.toLowerCase().includes(librarySearch) || item.reading.toLowerCase().includes(librarySearch) || item.meaning.toLowerCase().includes(librarySearch);
       });
@@ -1239,7 +1247,27 @@
       if (pool.length < 4) return;
       const count = parseInt(document.getElementById('ob-count-select').value, 10);
       const selected = shuffleArray(pool).slice(0, count);
-      obSession = { questions: selected.map((item) => ({ type: 'single', prompt: `What is the meaning of「${item.kanji}」?`, tag: `${item.level} • Drill`, options: shuffleArray([item, ...shuffleArray(pool.filter((x) => x.id !== item.id)).slice(0, 3)]).map((x) => ({ label: x.meaning, sub: '', isCorrect: x.id === item.id, itemId: x.id })), itemIds: [item.id], correctLabels: [item.meaning] })), index: 0, selectedIndices: [], answered: false, correctCount: 0, mistakes: [] };
+      obSession = {
+        questions: selected.map((item) => ({
+          type: 'single',
+          prompt: `What is the meaning of「<ruby>${item.kanji}<rt>${item.reading || ''}</rt></ruby>」?`,
+          tag: `${item.level} • Drill`,
+          reading: item.reading || '',
+          options: shuffleArray([item, ...shuffleArray(pool.filter((x) => x.id !== item.id)).slice(0, 3)]).map((x) => ({
+            label: x.meaning,
+            sub: '',
+            isCorrect: x.id === item.id,
+            itemId: x.id,
+          })),
+          itemIds: [item.id],
+          correctLabels: [item.meaning],
+        })),
+        index: 0,
+        selectedIndices: [],
+        answered: false,
+        correctCount: 0,
+        mistakes: [],
+      };
       document.getElementById('ob-setup-panel').classList.add('hidden');
       document.getElementById('ob-results-panel').classList.add('hidden');
       document.getElementById('ob-quiz-panel').classList.remove('hidden');
@@ -1248,10 +1276,50 @@
     function exitObenkyoTest() { document.getElementById('ob-quiz-panel').classList.add('hidden'); document.getElementById('ob-results-panel').classList.add('hidden'); document.getElementById('ob-setup-panel').classList.remove('hidden'); renderObSetupUI(); }
     function renderObenkyoQuestion() {
       const q = obSession.questions[obSession.index];
-      document.getElementById('ob-progress-label').textContent = `Question ${obSession.index + 1} of ${obSession.questions.length}`;
+      const total = obSession.questions.length;
+      const current = obSession.index + 1;
+      const pct = total > 0 ? Math.round((current / total) * 100) : 0;
+
+      document.getElementById('ob-progress-label').textContent = `${current} / ${total}`;
+      document.getElementById('ob-progress-bar').style.width = `${pct}%`;
       document.getElementById('ob-score-live').textContent = `Correct: ${obSession.correctCount}`;
-      document.getElementById('ob-q-prompt').textContent = q.prompt;
-      document.getElementById('ob-options-grid').innerHTML = q.options.map((opt, idx) => `<button type="button" onclick="toggleObOption(${idx})" class="text-left p-4 rounded-xl border text-sm transition ${obSession.selectedIndices.includes(idx) ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60' : 'border-slate-200 dark:border-slate-700'}">${opt.label}</button>`).join('');
+      document.getElementById('ob-q-tag').textContent = q.tag || 'Select the correct answer';
+      document.getElementById('ob-q-prompt').innerHTML = q.prompt;
+
+      document.getElementById('ob-options-grid').innerHTML = q.options.map((opt, idx) => {
+        const isSelected = obSession.selectedIndices.includes(idx);
+        let cls = 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100';
+        if (obSession.answered) {
+          if (opt.isCorrect) {
+            cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 font-semibold';
+          } else if (isSelected && !opt.isCorrect) {
+            cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200 font-semibold';
+          } else {
+            cls = 'border-slate-200 dark:border-slate-800 opacity-55 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400';
+          }
+        } else if (isSelected) {
+          cls = 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-900 dark:text-indigo-200 font-semibold';
+        }
+        return `<button type="button" onclick="toggleObOption(${idx})" class="text-left p-4 rounded-xl border text-sm transition ${cls}">${opt.label}</button>`;
+      }).join('');
+
+      const fb = document.getElementById('ob-feedback-box');
+      if (fb) {
+        fb.classList.toggle('hidden', !obSession.answered);
+        if (obSession.answered) {
+          const pickedCorrect = obSession.selectedIndices.length > 0 && q.options[obSession.selectedIndices[0]]?.isCorrect;
+          fb.className = 'rounded-xl p-4 border text-sm space-y-1 animate-fade-in ' + (
+            pickedCorrect
+              ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200'
+              : 'border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200'
+          );
+          document.getElementById('ob-feedback-title').textContent = pickedCorrect ? '✓ Correct! 正解' : '✕ Incorrect';
+          document.getElementById('ob-feedback-detail').textContent = pickedCorrect
+            ? `Answer: ${q.correctLabels.join(', ')}`
+            : `Correct answer: ${q.correctLabels.join(', ')}`;
+        }
+      }
+
       document.getElementById('ob-btn-submit').classList.toggle('hidden', obSession.answered);
       document.getElementById('ob-btn-next').classList.toggle('hidden', !obSession.answered);
     }
