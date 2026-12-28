@@ -996,11 +996,12 @@
             bookmarks: parsed.bookmarks || [],
             masteredGrammar: parsed.masteredGrammar || [],
             itemStatus: parsed.itemStatus || {},
+            itemStreak: parsed.itemStreak || {},
             excludedItems: parsed.excludedItems || [],
           };
         }
       } catch (e) {}
-      return { answered: 0, correct: 0, streak: 0, bookmarks: [], masteredGrammar: [], itemStatus: {}, excludedItems: [] };
+      return { answered: 0, correct: 0, streak: 0, bookmarks: [], masteredGrammar: [], itemStatus: {}, itemStreak: {}, excludedItems: [] };
     }
 
     function saveStats() {
@@ -1328,9 +1329,23 @@
       if (!obSession.selectedIndices.length) return;
       obSession.answered = true;
       const q = obSession.questions[obSession.index];
+      const itemId = q.itemIds[0];
       const ok = q.options[obSession.selectedIndices[0]].isCorrect;
-      stats.answered++; if (ok) { stats.correct++; stats.streak++; obSession.correctCount++; stats.itemStatus[q.itemIds[0]] = 'green'; } else { stats.streak = 0; stats.itemStatus[q.itemIds[0]] = 'red'; }
-      saveStats(); renderObenkyoQuestion();
+      if (!stats.itemStreak) stats.itemStreak = {};
+      stats.answered++;
+      if (ok) {
+        stats.correct++;
+        stats.streak++;
+        obSession.correctCount++;
+        stats.itemStreak[itemId] = (stats.itemStreak[itemId] || 0) + 1;
+        stats.itemStatus[itemId] = stats.itemStreak[itemId] >= 2 ? 'green' : 'amber';
+      } else {
+        stats.streak = 0;
+        stats.itemStreak[itemId] = 0;
+        stats.itemStatus[itemId] = 'red';
+      }
+      saveStats();
+      renderObenkyoQuestion();
     }
     function nextObenkyoQuestion() { if (obSession.index < obSession.questions.length - 1) { obSession.index++; obSession.selectedIndices = []; obSession.answered = false; renderObenkyoQuestion(); } else { exitObenkyoTest(); } }
     function retryObenkyoMissed() { exitObenkyoTest(); }
@@ -1386,7 +1401,7 @@
     function retryMissed() {}
     function openResetModal() { document.getElementById('modal-reset').classList.remove('hidden'); }
     function closeResetModal() { document.getElementById('modal-reset').classList.add('hidden'); }
-    function confirmResetProgress() { stats = { answered: 0, correct: 0, streak: 0, bookmarks: [], masteredGrammar: [], itemStatus: {}, excludedItems: [] }; saveStats(); closeResetModal(); }
+    function confirmResetProgress() { stats = { answered: 0, correct: 0, streak: 0, bookmarks: [], masteredGrammar: [], itemStatus: {}, itemStreak: {}, excludedItems: [] }; saveStats(); closeResetModal(); }
 
     async function loadExternalData() {
       try {
@@ -1505,6 +1520,7 @@
             bookmarks: Array.isArray(data.bookmarks) ? data.bookmarks : [],
             masteredGrammar: Array.isArray(data.masteredGrammar) ? data.masteredGrammar : [],
             itemStatus: data.itemStatus || {},
+            itemStreak: data.itemStreak || {},
             excludedItems: Array.isArray(data.excludedItems) ? data.excludedItems : [],
           };
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch (e) {}
